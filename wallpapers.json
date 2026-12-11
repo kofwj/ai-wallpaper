@@ -23,6 +23,12 @@
       "id": "s04",
       "name": "橘猫",
       "desc": "水墨山水里的一只橘猫，一辑 20 张"
+    },
+    {
+      "id": "s05",
+      "name": "江山长卷",
+      "desc": "宽幅水墨长卷，桌面 4K，一辑 20 张",
+      "kind": "desktop"
     }
   ],
   "wallpapers": [
@@ -76,7 +82,8 @@
       "file_size_kb": 237,
       "small_file_size_kb": 49,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "一夜大雪，群山换了素衣。\n\n没有脚印，没有鸟鸣，连风都走得小心翼翼。\n\n雪后的山最安静，安静得能听见自己心里的话。"
     },
     {
       "id": "wp-03",
@@ -102,7 +109,8 @@
       "file_size_kb": 443,
       "small_file_size_kb": 96,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "枫叶红的时候，溪水也慢了下来。\n\n一片叶子打着转落进水里，漂过石头，漂过倒影，漂向山的另一边。\n\n秋天不催人，它只是把颜色一层一层加深。"
     },
     {
       "id": "wp-04",
@@ -127,7 +135,8 @@
       "file_size_kb": 283,
       "small_file_size_kb": 64,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "月亮升起来的时候，湖面先亮了。\n\n山影沉在水底，月影浮在水面，一深一浅，互相照应。\n\n这样的夜晚，适合把心事说给湖听。"
     },
     {
       "id": "wp-05",
@@ -152,7 +161,8 @@
       "file_size_kb": 227,
       "small_file_size_kb": 45,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "云海翻涌了一整夜，就等这一刻。\n\n太阳从云层里探出头，金光一寸一寸漫过峰峦。\n\n站在高处看日出的人，心里都装着一片海。"
     },
     {
       "id": "wp-06",
@@ -178,7 +188,8 @@
       "file_size_kb": 447,
       "small_file_size_kb": 108,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "桃花开满山谷的时候，春风都有了甜味。\n\n花瓣落进溪水，顺着山势一路漂，漂到哪里，春天就到哪里。\n\n山谷不大，装得下整个春天。"
     },
     {
       "id": "wp-07",
@@ -204,7 +215,8 @@
       "file_size_kb": 434,
       "small_file_size_kb": 125,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "竹林里的夏天是凉的。\n\n风穿过竹叶，沙沙作响，小径在绿意里弯弯曲曲，通向看不见的地方。\n\n走进去的人，脚步都会不自觉地放轻。"
     },
     {
       "id": "wp-08",
@@ -230,7 +242,8 @@
       "file_size_kb": 267,
       "small_file_size_kb": 57,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "雪地里开花的，只有梅。\n\n红得克制，香得清冷，像冬天写给春天的一封信，先寄到枝头。\n\n寒冬也有暖色，只是要耐得住冷才看得见。"
     },
     {
       "id": "wp-09",
@@ -255,7 +268,8 @@
       "file_size_kb": 373,
       "small_file_size_kb": 78,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "瀑布从山涧里冲出来，声音先到，水雾后到。\n\n站在潭边，衣袖很快就湿了，心里的灰尘也被冲走大半。\n\n山里的水，从来不绕路。"
     },
     {
       "id": "wp-10",
@@ -281,7 +295,37 @@
       "file_size_kb": 330,
       "small_file_size_kb": 75,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "黄昏的湖畔，芦苇比人高。\n\n晚霞把水面染成金红，风一吹，整片芦苇荡都低下了头。\n\n一天到这里，就该慢慢收尾了。"
+    },
+    {
+      "id": "wp-100",
+      "title": "萤火溪谷",
+      "category": "夜色",
+      "season": "夏",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-100.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "萤火溪谷，夏夜微光。",
+      "tags": [
+        "夜色",
+        "萤火",
+        "溪谷",
+        "夏"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5020,
+      "story": "萤火溪谷，夏夜微光。\n\n光点在溪水上漂移，和月光分不清彼此。\n\n夏天的夜晚，星星会落到草丛里。",
+      "file_size_kb": 481,
+      "small_file": "images/desktop/small/wp-100.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 120
     },
     {
       "id": "wp-11",
@@ -306,7 +350,8 @@
       "file_size_kb": 339,
       "small_file_size_kb": 76,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "晨光先照到最高的梯田，再一层一层往下走。\n\n水面映着天光，像山腰上挂了许多面小镜子。\n\n这是农人一辈子一辈子，往山上搬的光。"
     },
     {
       "id": "wp-12",
@@ -332,7 +377,8 @@
       "file_size_kb": 304,
       "small_file_size_kb": 65,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "雨停了，云还没散。\n\n青山被洗过一遍，绿得发亮，雾气在山腰间慢慢游走。\n\n雨后的山最有耐心，等云散，也等你来。"
     },
     {
       "id": "wp-13",
@@ -358,7 +404,8 @@
       "file_size_kb": 395,
       "small_file_size_kb": 87,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "钟声从秋林深处传来，一声，又一声。\n\n古寺藏在红叶后面，只露出飞檐的一角。\n\n听钟的人不必进山，心静了，哪里都是山门。"
     },
     {
       "id": "wp-14",
@@ -384,7 +431,8 @@
       "file_size_kb": 185,
       "small_file_size_kb": 32,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "江面上只有一艘船，船上只有一盏火。\n\n渔火摇摇晃晃，照着水，也照着打鱼人回家的路。\n\n夜色再大，也大不过一盏灯。"
     },
     {
       "id": "wp-15",
@@ -410,7 +458,8 @@
       "file_size_kb": 300,
       "small_file_size_kb": 74,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "高山上的夏天很短，野花开得格外认真。\n\n草甸铺到天边，风一吹，花浪一阵一阵。\n\n短暂的东西，往往开得最用力。"
     },
     {
       "id": "wp-16",
@@ -436,7 +485,8 @@
       "file_size_kb": 440,
       "small_file_size_kb": 112,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "雾锁松林，山道只看得见眼前几步。\n\n一步一风景，雾散一分，路就多一分。\n\n有些路本来就该慢慢走，急了反而看不清。"
     },
     {
       "id": "wp-17",
@@ -462,7 +512,8 @@
       "file_size_kb": 308,
       "small_file_size_kb": 75,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "雪夜里的小屋，灯笼还亮着。\n\n那点暖光隔着风雪，是给晚归的人留的记号。\n\n看见灯，就快到家了。"
     },
     {
       "id": "wp-18",
@@ -487,7 +538,8 @@
       "file_size_kb": 458,
       "small_file_size_kb": 111,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "春江的水涨起来了，月亮也圆了。\n\n花影落在江面，月影也落在江面，碎成一片银。\n\n一千多年前有人写过这样的夜，今晚还是这样。"
     },
     {
       "id": "wp-19",
@@ -512,7 +564,8 @@
       "file_size_kb": 264,
       "small_file_size_kb": 70,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "鹤飞得高，云都在它脚下。\n\n群山一层一层退向远方，天地之间，只剩一声清唳。\n\n有些自由，是要飞到云端才懂的。"
     },
     {
       "id": "wp-20",
@@ -538,7 +591,8 @@
       "file_size_kb": 300,
       "small_file_size_kb": 63,
       "model": "内置生图工具",
-      "gen": "内置工具直接生成"
+      "gen": "内置工具直接生成",
+      "story": "落日把江面烧成金色，帆影从金色里慢慢回来。\n\n归帆不急，江水不急，岸上等的人也不急。\n\n一天最好的光，留给回家的人。"
     },
     {
       "id": "wp-21",
@@ -594,7 +648,8 @@
       "small_file_size_kb": 91,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1002
+      "seed": 1002,
+      "story": "春雨细得像雾，落在石桥上，落在柳丝上。\n\n江南的春天不声张，只是把一切都润得发亮。\n\n撑伞走过桥的人，衣角都沾着柳絮的香。"
     },
     {
       "id": "wp-23",
@@ -621,7 +676,8 @@
       "small_file_size_kb": 141,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1003
+      "seed": 1003,
+      "story": "桃花深处，溪水潺潺。\n\n沿着溪往里走，花越来越密，路越来越窄，像走进一个不愿醒的梦。\n\n桃花源不在远方，在肯慢下来的人心里。"
     },
     {
       "id": "wp-24",
@@ -649,7 +705,8 @@
       "small_file_size_kb": 173,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1004
+      "seed": 1004,
+      "story": "油菜花开的时候，田野没有边界。\n\n金黄铺到天边，农舍静卧在花海里，屋顶也染了金边。\n\n春天最热闹的颜色，是土地自己开的。"
     },
     {
       "id": "wp-25",
@@ -676,7 +733,8 @@
       "small_file_size_kb": 187,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1005
+      "seed": 1005,
+      "story": "溪水载着落花，一路向山外漂。\n\n花瓣打着转，碰到石头就绕开，碰到漩涡就停一停。\n\n春天留不住，但它走的样子很好看。"
     },
     {
       "id": "wp-26",
@@ -704,7 +762,8 @@
       "small_file_size_kb": 57,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1006
+      "seed": 1006,
+      "story": "月上荷塘，萤火虫还没醒，花香先到了。\n\n荷叶层层叠叠，水面碎着月光。\n\n夏夜的荷塘，是给失眠的人留的。"
     },
     {
       "id": "wp-27",
@@ -732,7 +791,8 @@
       "small_file_size_kb": 165,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1007
+      "seed": 1007,
+      "story": "蝉鸣从竹林深处传来，一声接一声，把夏天叫得更长。\n\n竹影在地上摇，风是绿的，影子也是凉的。\n\n小时候的夏天，就是这个声音。"
     },
     {
       "id": "wp-28",
@@ -760,7 +820,8 @@
       "small_file_size_kb": 105,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1008
+      "seed": 1008,
+      "story": "云雾锁着青山，瀑布从雾里落下来。\n\n水声轰轰，雾气被冲开一角，又慢慢合上。\n\n山里的夏天，一半是绿，一半是雾。"
     },
     {
       "id": "wp-29",
@@ -788,7 +849,8 @@
       "small_file_size_kb": 90,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1009
+      "seed": 1009,
+      "story": "星河垂进山湖，湖面和天上一样亮。\n\n夜色静得能听见水声，也能听见自己的心跳。\n\n抬头是银河，低头也是。"
     },
     {
       "id": "wp-30",
@@ -816,7 +878,8 @@
       "small_file_size_kb": 92,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1010
+      "seed": 1010,
+      "story": "晚霞烧红了海天，孤舟载着落日慢慢归。\n\n海风带着咸味，浪花一层一层推上沙滩。\n\n夏天的傍晚，时间走得比平时慢。"
     },
     {
       "id": "wp-31",
@@ -844,7 +907,8 @@
       "small_file_size_kb": 90,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1011
+      "seed": 1011,
+      "story": "银杏叶落满台阶，金黄一片。\n\n古寺的钟声穿云而来，惊起几片叶子，在空中打转。\n\n秋天在寺里，是有声音的。"
     },
     {
       "id": "wp-32",
@@ -872,7 +936,8 @@
       "small_file_size_kb": 110,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1012
+      "seed": 1012,
+      "story": "红叶满溪谷，秋水映着天。\n\n叶子落进水里，溪水就成了红的，一路红到山外。\n\n秋山不说话，颜色替它说。"
     },
     {
       "id": "wp-33",
@@ -900,7 +965,8 @@
       "small_file_size_kb": 140,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1013
+      "seed": 1013,
+      "story": "明月当空，桂香浮动。\n\n香气看不见，却无处不在，沾在衣袖上，带回家。\n\n秋夜最好的礼物，是闻得见的月光。"
     },
     {
       "id": "wp-34",
@@ -928,7 +994,8 @@
       "small_file_size_kb": 218,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1014
+      "seed": 1014,
+      "story": "稻浪金黄，从田里翻到山脚。\n\n风过之处，稻穗一起低头，像大地在点头致谢。\n\n丰收的味道，是太阳晒出来的。"
     },
     {
       "id": "wp-35",
@@ -956,7 +1023,8 @@
       "small_file_size_kb": 86,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1015
+      "seed": 1015,
+      "story": "芦苇萧萧，晚舟归来。\n\n秋水共天一色，船影在水里慢慢移动。\n\n秋天的傍晚，连归途都是金色的。"
     },
     {
       "id": "wp-36",
@@ -984,7 +1052,8 @@
       "small_file_size_kb": 123,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1016
+      "seed": 1016,
+      "story": "雪松立在寒江边，孤舟从江心过。\n\n天地一白，只有松是青的，船是黑的。\n\n冬天的水墨，只用两种颜色就够了。"
     },
     {
       "id": "wp-37",
@@ -1012,7 +1081,8 @@
       "small_file_size_kb": 115,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1017
+      "seed": 1017,
+      "story": "红灯笼照亮雪夜，梅花在灯下开。\n\n香气混着人间烟火，冷与暖在一处相逢。\n\n冬夜最动人的，是冷清里的一点热闹。"
     },
     {
       "id": "wp-38",
@@ -1040,7 +1110,8 @@
       "small_file_size_kb": 109,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1018
+      "seed": 1018,
+      "story": "雪原茫茫，孤村只有数户人家。\n\n炊烟袅袅升起，在寒风里散开，又聚拢。\n\n人烟稀少的地方，日子过得格外认真。"
     },
     {
       "id": "wp-39",
@@ -1068,7 +1139,8 @@
       "small_file_size_kb": 95,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1019
+      "seed": 1019,
+      "story": "雾凇挂满枝头，群山披银。\n\n冬日的第一缕光照过来，冰晶一齐亮起来。\n\n冷到极致的时候，美也到了极致。"
     },
     {
       "id": "wp-40",
@@ -1096,7 +1168,8 @@
       "small_file_size_kb": 93,
       "model": "Stable Diffusion XL + Real-ESRGAN",
       "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
-      "seed": 1020
+      "seed": 1020,
+      "story": "雪落了一整夜，屋顶白了，路也白了。\n\n只有窗里的灯还亮着，暖黄色的，像冬天留的一小块春天。\n\n远行的人看见这点光，就知道家不远了。"
     },
     {
       "id": "wp-41",
@@ -1151,7 +1224,8 @@
       "small_file": "images/phone/small/wp-42.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 146
+      "small_file_size_kb": 146,
+      "story": "云海翻过群峰，蓝白之间没有边界。\n\n青花的云不飘，它凝在瓷面上，千年不动。\n\n看久了，分不清是云在动，还是心在动。"
     },
     {
       "id": "wp-43",
@@ -1178,7 +1252,8 @@
       "small_file": "images/phone/small/wp-43.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 157
+      "small_file_size_kb": 157,
+      "story": "晨雾里，古寺只露出飞檐。\n\n钟声穿云而来，惊起一层青色的雾。\n\n青花里的寺，不供香火，供清净。"
     },
     {
       "id": "wp-44",
@@ -1206,7 +1281,8 @@
       "small_file": "images/phone/small/wp-44.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 159
+      "small_file_size_kb": 159,
+      "story": "江山披雪，青花更冷了。\n\n蓝是钴蓝，白是雪白，冷处见清骨。\n\n冬天烧进瓷里，就成了永恒的冬天。"
     },
     {
       "id": "wp-45",
@@ -1233,7 +1309,8 @@
       "small_file": "images/phone/small/wp-45.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 116
+      "small_file_size_kb": 116,
+      "story": "层峦无尽，一层淡过一层。\n\n匠人用一支笔，在瓷胎上叠出远山长。\n\n山有多远，留白就有多远。"
     },
     {
       "id": "wp-46",
@@ -1261,7 +1338,8 @@
       "small_file": "images/phone/small/wp-46.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 100
+      "small_file_size_kb": 100,
+      "story": "梅枝横斜，雪落在枝上，也落在花上。\n\n冷香暗度，是青花里最安静的一笔。\n\n梅开在瓷上，不怕冬天长。"
     },
     {
       "id": "wp-47",
@@ -1289,7 +1367,8 @@
       "small_file": "images/phone/small/wp-47.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 145
+      "small_file_size_kb": 145,
+      "story": "竹影摇风，蓝白之间透着凉意。\n\n夏日的竹林烧进瓷里，凉快了一千年。\n\n风过竹梢，瓷面无声。"
     },
     {
       "id": "wp-48",
@@ -1317,7 +1396,8 @@
       "small_file": "images/phone/small/wp-48.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 81
+      "small_file_size_kb": 81,
+      "story": "荷香浮动水面，青花开在夏夜。\n\n莲是蓝的，水是白的，香气是想象的。\n\n有些花，要闭上眼睛才看得见。"
     },
     {
       "id": "wp-49",
@@ -1345,7 +1425,8 @@
       "small_file": "images/phone/small/wp-49.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 139
+      "small_file_size_kb": 139,
+      "story": "牡丹初绽，蓝白之间见富贵。\n\n不用金，不用红，一样雍容。\n\n真正的富贵，是素的。"
     },
     {
       "id": "wp-50",
@@ -1373,7 +1454,8 @@
       "small_file": "images/phone/small/wp-50.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 146
+      "small_file_size_kb": 146,
+      "story": "菊影带霜，秋色藏进瓷里。\n\n霜是白的，菊是蓝的，秋意是凉的。\n\n采菊的人不在，菊还在开。"
     },
     {
       "id": "wp-51",
@@ -1400,7 +1482,8 @@
       "small_file": "images/phone/small/wp-51.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 66
+      "small_file_size_kb": 66,
+      "story": "孤帆载着晚色归来，江水共青花一色。\n\n渡口有人等，船上有人归。\n\n归途再远，也是一帆的距离。"
     },
     {
       "id": "wp-52",
@@ -1427,7 +1510,8 @@
       "small_file": "images/phone/small/wp-52.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 110
+      "small_file_size_kb": 110,
+      "story": "月落湖心，碎作满湖光。\n\n青花的月不圆，它碎在水里，一片一片都是蓝。\n\n捞月的人捞起的，是自己的影子。"
     },
     {
       "id": "wp-53",
@@ -1455,7 +1539,8 @@
       "small_file": "images/phone/small/wp-53.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 199
+      "small_file_size_kb": 199,
+      "story": "溪水载着落花走，青花一路向山外。\n\n花瓣是蓝的，水是白的，春天是想象的。\n\n落花不说话，溪水替它说。"
     },
     {
       "id": "wp-54",
@@ -1482,7 +1567,8 @@
       "small_file": "images/phone/small/wp-54.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 147
+      "small_file_size_kb": 147,
+      "story": "海涛翻作云浪，卷起千层雪。\n\n青花的浪不湿衣，只湿眼睛。\n\n看海的人，心里都有一片海。"
     },
     {
       "id": "wp-55",
@@ -1510,7 +1596,8 @@
       "small_file": "images/phone/small/wp-55.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 86
+      "small_file_size_kb": 86,
+      "story": "雨后荷塘初霁，水珠映着青花。\n\n荷叶上滚着水珠，每一颗里都有一片蓝天。\n\n雨停了，荷塘还没醒。"
     },
     {
       "id": "wp-56",
@@ -1537,7 +1624,8 @@
       "small_file": "images/phone/small/wp-56.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 146
+      "small_file_size_kb": 146,
+      "story": "月上山湖，青花静得能听见水声。\n\n山是蓝的，湖是白的，月是留白的。\n\n夜色烧进瓷里，就不再黑了。"
     },
     {
       "id": "wp-57",
@@ -1564,7 +1652,8 @@
       "small_file": "images/phone/small/wp-57.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 121
+      "small_file_size_kb": 121,
+      "story": "星河垂入古渡，扁舟载着青花过。\n\n渡口的灯灭了，星星还亮着。\n\n夜里赶路的人，靠星光认路。"
     },
     {
       "id": "wp-58",
@@ -1591,7 +1680,8 @@
       "small_file": "images/phone/small/wp-58.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 130
+      "small_file_size_kb": 130,
+      "story": "灯下，一只青花瓶静静站着。\n\n釉色温润，影子落在桌上，像一幅小画。\n\n器物不说话，岁月替它说。"
     },
     {
       "id": "wp-59",
@@ -1619,7 +1709,8 @@
       "small_file": "images/phone/small/wp-59.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 115
+      "small_file_size_kb": 115,
+      "story": "雪夜寒梅香里，一盏灯黄。\n\n蓝白之间，这点暖黄格外珍贵。\n\n冷夜里开的花，香得更用力。"
     },
     {
       "id": "wp-60",
@@ -1647,7 +1738,8 @@
       "small_file": "images/phone/small/wp-60.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 163
+      "small_file_size_kb": 163,
+      "story": "明月当空，桂香浮动。\n\n青花的秋夜，香气也是蓝的。\n\n秋夜正好，月圆，人未眠。"
     },
     {
       "id": "wp-61",
@@ -1700,7 +1792,8 @@
       "small_file": "images/phone/small/wp-62.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 166
+      "small_file_size_kb": 166,
+      "story": "高亭之上，风比山下大。\n\n橘猫坐在亭子里，看云起云落，一坐就是半天。\n\n猫的时间，比人的慢。"
     },
     {
       "id": "wp-63",
@@ -1726,7 +1819,8 @@
       "small_file": "images/phone/small/wp-63.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 133
+      "small_file_size_kb": 133,
+      "story": "石桥不长，橘猫走得很慢。\n\n桥下溪水潺潺，它低头看了一眼，又继续走。\n\n过桥这种事，急不得。"
     },
     {
       "id": "wp-64",
@@ -1752,7 +1846,8 @@
       "small_file": "images/phone/small/wp-64.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 117
+      "small_file_size_kb": 117,
+      "story": "松涛阵阵，像远处有海。\n\n橘猫眯起眼睛，耳朵轻轻转动，听风从松针间穿过。\n\n它听的不是风，是风里带来的远方。"
     },
     {
       "id": "wp-65",
@@ -1778,7 +1873,8 @@
       "small_file": "images/phone/small/wp-65.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 41
+      "small_file_size_kb": 41,
+      "story": "云海在脚下翻涌，橘猫坐在最高的石头上，一动不动。\n\n它看过很多次日出，每一次都像第一次。\n\n太阳升起来的时候，它的毛边镀了一层金。"
     },
     {
       "id": "wp-66",
@@ -1805,7 +1901,8 @@
       "small_file": "images/phone/small/wp-66.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 97
+      "small_file_size_kb": 97,
+      "story": "樱花落满身，橘猫不躲。\n\n花瓣落在耳朵上，落在尾巴上，它只是眨眨眼。\n\n春天对猫的偏爱，是落花不惊。"
     },
     {
       "id": "wp-67",
@@ -1832,7 +1929,8 @@
       "small_file": "images/phone/small/wp-67.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 121
+      "small_file_size_kb": 121,
+      "story": "梅下小眠，雪落无声。\n\n橘猫蜷成一团，尾巴绕着身体，呼吸均匀。\n\n梦里大概也是春天。"
     },
     {
       "id": "wp-68",
@@ -1859,7 +1957,8 @@
       "small_file": "images/phone/small/wp-68.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 157
+      "small_file_size_kb": 157,
+      "story": "竹林深处，橘猫探路。\n\n竹叶沙沙，它走走停停，时不时回头看。\n\n探险的猫，从不怕迷路。"
     },
     {
       "id": "wp-69",
@@ -1886,7 +1985,8 @@
       "small_file": "images/phone/small/wp-69.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 64
+      "small_file_size_kb": 64,
+      "story": "荷塘边，橘猫盯着蜻蜓，一动不动。\n\n蜻蜓停在荷尖上，翅膀轻轻颤。\n\n一场对峙，谁先动谁输。"
     },
     {
       "id": "wp-70",
@@ -1913,7 +2013,8 @@
       "small_file": "images/phone/small/wp-70.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 112
+      "small_file_size_kb": 112,
+      "story": "枫林里，橘猫和秋天一个颜色。\n\n红叶落满地，它坐在中间，像秋天的心脏。\n\n藏进秋天里，就不怕冬天找。"
     },
     {
       "id": "wp-71",
@@ -1939,7 +2040,8 @@
       "small_file": "images/phone/small/wp-71.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 83
+      "small_file_size_kb": 83,
+      "story": "江边守候，橘猫等一条鱼。\n\n水面平静，偶尔有涟漪散开，它耳朵一动。\n\n钓鱼的耐心，猫是天生的。"
     },
     {
       "id": "wp-72",
@@ -1965,7 +2067,8 @@
       "small_file": "images/phone/small/wp-72.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 84
+      "small_file_size_kb": 84,
+      "story": "湖畔倒影，橘猫看自己。\n\n水里的猫也看着它，胡须一模一样。\n\n它伸出爪子，水面碎了，猫也不见了。"
     },
     {
       "id": "wp-73",
@@ -1992,7 +2095,8 @@
       "small_file": "images/phone/small/wp-73.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 111
+      "small_file_size_kb": 111,
+      "story": "溪水清甜，橘猫低头饮。\n\n舌头卷起水花，胡须上挂着水珠。\n\n山里的水，猫知道哪一口最甜。"
     },
     {
       "id": "wp-74",
@@ -2018,7 +2122,8 @@
       "small_file": "images/phone/small/wp-74.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 53
+      "small_file_size_kb": 53,
+      "story": "一叶小舟，橘猫顺流而下。\n\n它坐在船头，看两岸青山慢慢退后。\n\n漂流的猫，不问目的地。"
     },
     {
       "id": "wp-75",
@@ -2045,7 +2150,8 @@
       "small_file": "images/phone/small/wp-75.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 87
+      "small_file_size_kb": 87,
+      "story": "瀑布之下，水声如雷。\n\n橘猫仰头看，水雾扑面，胡须都湿了。\n\n小小的猫，见过很大的水。"
     },
     {
       "id": "wp-76",
@@ -2071,7 +2177,8 @@
       "small_file": "images/phone/small/wp-76.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 134
+      "small_file_size_kb": 134,
+      "story": "月下归途，橘猫影子长长。\n\n它走过田埂，走过石桥，朝着有灯光的地方。\n\n猫也认家，靠月光和记忆。"
     },
     {
       "id": "wp-77",
@@ -2097,7 +2204,8 @@
       "small_file": "images/phone/small/wp-77.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 107
+      "small_file_size_kb": 107,
+      "story": "灯下静坐，暖光照着橘猫。\n\n窗外是夜，窗内是暖，它把下巴搁在爪子上。\n\n安稳的日子，就是这样。"
     },
     {
       "id": "wp-78",
@@ -2123,7 +2231,8 @@
       "small_file": "images/phone/small/wp-78.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 80
+      "small_file_size_kb": 80,
+      "story": "屋顶之上，橘猫数星星。\n\n一颗，两颗，数到眼睛发酸，就眯一会儿。\n\n星空下睡着的猫，梦里也有星星。"
     },
     {
       "id": "wp-79",
@@ -2150,7 +2259,8 @@
       "small_file": "images/phone/small/wp-79.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 84
+      "small_file_size_kb": 84,
+      "story": "雪夜里，一串小脚印。\n\n橘猫走过雪地，脚印一深一浅，通向远处的村庄。\n\n冬天再冷，也挡不住回家的猫。"
     },
     {
       "id": "wp-80",
@@ -2177,7 +2287,550 @@
       "small_file": "images/phone/small/wp-80.webp",
       "small_width": 1080,
       "small_height": 2340,
-      "small_file_size_kb": 103
+      "small_file_size_kb": 103,
+      "story": "萤火虫绕着橘猫飞，一明一灭。\n\n它伸出爪子轻轻碰，光点散开，又聚拢。\n\n夏夜的星星，落在草丛里。"
+    },
+    {
+      "id": "wp-81",
+      "title": "江山烟雨",
+      "category": "山水",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-81.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "江山如画，烟雨朦胧。",
+      "tags": [
+        "山水",
+        "江山",
+        "烟雨"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5001,
+      "story": "手机里的山水是竖的，像一扇窗；桌面上的山水是横的，像一幅长卷。\n\n江山烟雨，亭子在远岸，船在雾里，山一层一层退到天边。\n\n这一辑把水墨摊开来画，愿你每次打开电脑，都先看见一片江山。",
+      "file_size_kb": 307,
+      "small_file": "images/desktop/small/wp-81.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 75
+    },
+    {
+      "id": "wp-82",
+      "title": "群峰云海",
+      "category": "山水",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-82.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "群峰之上，云海无边。",
+      "tags": [
+        "山水",
+        "群峰",
+        "云海"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5002,
+      "story": "云海无边，群峰只露出尖。\n\n站在高处看，山是岛，云是海，天地倒了个个儿。\n\n桌面摊开这片云海，忙碌也慢下来。",
+      "file_size_kb": 175,
+      "small_file": "images/desktop/small/wp-82.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 46
+    },
+    {
+      "id": "wp-83",
+      "title": "峡江晚照",
+      "category": "山水",
+      "season": "秋",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-83.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "峡江晚照，孤舟归去。",
+      "tags": [
+        "山水",
+        "峡江",
+        "晚照",
+        "秋"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5003,
+      "story": "峡江两岸，峭壁如削。\n\n夕阳把江水染成金色，孤舟从金色里慢慢划过。\n\n峡谷再深，也深不过晚照的温柔。",
+      "file_size_kb": 188,
+      "small_file": "images/desktop/small/wp-83.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 46
+    },
+    {
+      "id": "wp-84",
+      "title": "雪山湖畔",
+      "category": "山水",
+      "season": "冬",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-84.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "雪山倒影，湖静无声。",
+      "tags": [
+        "山水",
+        "雪山",
+        "湖畔",
+        "冬"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5004,
+      "story": "雪山倒映在湖里，分不清哪座是真的。\n\n松林沿岸排开，像给湖镶了一道边。\n\n安静到极致，风都绕着走。",
+      "file_size_kb": 413,
+      "small_file": "images/desktop/small/wp-84.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 101
+    },
+    {
+      "id": "wp-85",
+      "title": "云海日出",
+      "category": "山水",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-85.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "日出云海，万山金边。",
+      "tags": [
+        "山水",
+        "云海",
+        "日出"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5005,
+      "story": "日出时分，云海先亮，山脊后亮。\n\n金边一寸一寸爬过峰峦，像大地在苏醒。\n\n新的一天，从云端开始。",
+      "file_size_kb": 129,
+      "small_file": "images/desktop/small/wp-85.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 34
+    },
+    {
+      "id": "wp-86",
+      "title": "樱花溪谷",
+      "category": "花木",
+      "season": "春",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-86.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "樱花溪谷，落英缤纷。",
+      "tags": [
+        "花木",
+        "樱花",
+        "溪谷",
+        "春"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5006,
+      "story": "樱花沿溪开满山谷，花瓣落在水面。\n\n溪水载着春天，弯弯曲曲流向远方。\n\n粉色的山谷，是春天写给大地的信。",
+      "file_size_kb": 550,
+      "small_file": "images/desktop/small/wp-86.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 119
+    },
+    {
+      "id": "wp-87",
+      "title": "竹海听风",
+      "category": "花木",
+      "season": "夏",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-87.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "竹海听风，绿浪千重。",
+      "tags": [
+        "花木",
+        "竹海",
+        "听风",
+        "夏"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5007,
+      "story": "竹海无边，绿浪千重。\n\n风过之处，竹梢一起低头，又一起抬起。\n\n听竹的人，心里也有一片竹林。",
+      "file_size_kb": 402,
+      "small_file": "images/desktop/small/wp-87.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 119
+    },
+    {
+      "id": "wp-88",
+      "title": "枫林秋色",
+      "category": "花木",
+      "season": "秋",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-88.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "枫林尽染，秋色满山。",
+      "tags": [
+        "花木",
+        "枫林",
+        "秋色",
+        "秋"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5008,
+      "story": "枫林尽染，秋色满山。\n\n古寺藏在红叶深处，只露出飞檐和钟声。\n\n秋天的山，是烧着的，又是静的。",
+      "file_size_kb": 691,
+      "small_file": "images/desktop/small/wp-88.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 137
+    },
+    {
+      "id": "wp-89",
+      "title": "梅雪山庄",
+      "category": "花木",
+      "season": "冬",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-89.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "梅雪山庄，炊烟袅袅。",
+      "tags": [
+        "花木",
+        "梅雪",
+        "山庄",
+        "冬"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5009,
+      "story": "梅雪山庄，炊烟袅袅。\n\n雪压梅枝，香气在冷空气里格外清。\n\n山里人家，冬天过得慢而暖。",
+      "file_size_kb": 387,
+      "small_file": "images/desktop/small/wp-89.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 95
+    },
+    {
+      "id": "wp-90",
+      "title": "荷塘月色",
+      "category": "花木",
+      "season": "夏",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-90.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "荷塘月色，清香满塘。",
+      "tags": [
+        "花木",
+        "荷塘",
+        "月色",
+        "夏"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5010,
+      "story": "荷塘月色，清香满塘。\n\n雾气浮在水面，荷叶层层，月亮碎在叶间。\n\n夏夜的桌面，该有这样一片荷塘。",
+      "file_size_kb": 351,
+      "small_file": "images/desktop/small/wp-90.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 76
+    },
+    {
+      "id": "wp-91",
+      "title": "江帆远影",
+      "category": "水景",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-91.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "江帆远影，碧空尽处。",
+      "tags": [
+        "水景",
+        "江帆",
+        "远影"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5011,
+      "story": "江帆远影，碧空尽处。\n\n帆影一点一点小下去，江水却越来越宽。\n\n远行的人，把背影留给江山。",
+      "file_size_kb": 237,
+      "small_file": "images/desktop/small/wp-91.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 59
+    },
+    {
+      "id": "wp-92",
+      "title": "瀑布深潭",
+      "category": "水景",
+      "season": "夏",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-92.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "飞瀑深潭，水声如雷。",
+      "tags": [
+        "水景",
+        "瀑布",
+        "深潭",
+        "夏"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5012,
+      "story": "飞瀑直下深潭，水声如雷。\n\n潭水碧绿，雾气在崖边缭绕不散。\n\n山里的水，从高处来，向低处去，不回头。",
+      "file_size_kb": 397,
+      "small_file": "images/desktop/small/wp-92.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 94
+    },
+    {
+      "id": "wp-93",
+      "title": "湖光山色",
+      "category": "水景",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-93.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "湖光山色，相看两不厌。",
+      "tags": [
+        "水景",
+        "湖光",
+        "山色"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5013,
+      "story": "湖光山色，相看两不厌。\n\n石桥卧波，亭子临水，山影沉在湖心。\n\n这样的湖，适合发呆一整个下午。",
+      "file_size_kb": 398,
+      "small_file": "images/desktop/small/wp-93.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 94
+    },
+    {
+      "id": "wp-94",
+      "title": "溪桥流水",
+      "category": "水景",
+      "season": "春",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-94.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "小桥流水，人家在望。",
+      "tags": [
+        "水景",
+        "溪桥",
+        "流水",
+        "春"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5014,
+      "story": "小桥流水，人家在望。\n\n柳丝拂水，溪声潺潺，村舍的屋顶冒着炊烟。\n\n江南的好，一半在水，一半在烟火。",
+      "file_size_kb": 471,
+      "small_file": "images/desktop/small/wp-94.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 117
+    },
+    {
+      "id": "wp-95",
+      "title": "海天一色",
+      "category": "水景",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-95.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "海天一色，孤屿听涛。",
+      "tags": [
+        "水景",
+        "海天",
+        "一色"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5015,
+      "story": "海天一色，孤屿听涛。\n\n岩石上的松树迎着海风，姿态苍劲。\n\n海的辽阔，要站在岸边才懂。",
+      "file_size_kb": 342,
+      "small_file": "images/desktop/small/wp-95.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 86
+    },
+    {
+      "id": "wp-96",
+      "title": "月夜江山",
+      "category": "夜色",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-96.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "月夜江山，清辉满江。",
+      "tags": [
+        "夜色",
+        "月夜",
+        "江山"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5016,
+      "story": "月夜江山，清辉满江。\n\n月亮把江水铺成银色，群山只剩剪影。\n\n夜里的江山，比白天更辽阔。",
+      "file_size_kb": 234,
+      "small_file": "images/desktop/small/wp-96.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 58
+    },
+    {
+      "id": "wp-97",
+      "title": "星河山谷",
+      "category": "夜色",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-97.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "星河垂野，山谷静夜。",
+      "tags": [
+        "夜色",
+        "星河",
+        "山谷"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5017,
+      "story": "星河垂野，山谷静夜。\n\n小屋的窗亮着暖光，像星空落在地上的一颗。\n\n抬头是银河，低头是人间。",
+      "file_size_kb": 305,
+      "small_file": "images/desktop/small/wp-97.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 77
+    },
+    {
+      "id": "wp-98",
+      "title": "雪夜山村",
+      "category": "夜色",
+      "season": "冬",
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-98.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "雪夜山村，灯火可亲。",
+      "tags": [
+        "夜色",
+        "雪夜",
+        "山村",
+        "冬"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5018,
+      "story": "雪夜山村，灯火可亲。\n\n雪压屋顶，月光照着村路，家家窗里透着暖。\n\n冬天再冷，村庄是热的。",
+      "file_size_kb": 407,
+      "small_file": "images/desktop/small/wp-98.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 89
+    },
+    {
+      "id": "wp-99",
+      "title": "灯火渔村",
+      "category": "夜色",
+      "season": null,
+      "batch": 5,
+      "series": "s05",
+      "date": "2026-12-11",
+      "file": "images/desktop/wp-99.webp",
+      "width": 3840,
+      "height": 2160,
+      "caption": "渔村灯火，倒影摇曳。",
+      "tags": [
+        "夜色",
+        "灯火",
+        "渔村"
+      ],
+      "kind": "desktop",
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 1344×768（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 3840×2160",
+      "seed": 5019,
+      "story": "渔村灯火，倒影摇曳。\n\n渔船歇在港里，灯笼一盏一盏亮起来。\n\n一天的劳作，换一夜的安稳。",
+      "file_size_kb": 293,
+      "small_file": "images/desktop/small/wp-99.webp",
+      "small_width": 1920,
+      "small_height": 1080,
+      "small_file_size_kb": 75
     }
   ],
   "extras": [

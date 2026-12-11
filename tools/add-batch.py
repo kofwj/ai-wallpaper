@@ -28,6 +28,15 @@
   #    1440×3120"；wp-22～wp-40 种子 1002～1020（批量循环
   #    manual_seed(1000 + 主题号)，主题号 02～20 对应 wp-22～wp-40）；
   #    wp-21 是试跑重跑换了随机种子出的图，种子没记下来，不写 seed。
+  #    桌面壁纸（横版 4K）：series 和每条 item 都可加 "kind": "desktop"
+  #    （只允许 "desktop" 或不填=手机，写别的值直接报错不写盘）。桌面图
+  #    入库到 images/desktop/，省流量版宽 1920（16:9 即 1920×1080）放
+  #    images/desktop/small/；详情页/系列页文案与卡片比例自动切桌面版。
+  #    例：{"series": {"name": "江山长卷", "desc": "宽幅水墨长卷，桌面 4K",
+  #                    "kind": "desktop"},
+  #         "items": [{"title": "江山烟雨", "category": "山水",
+  #                    "season": null, "caption": "江山如画，烟雨朦胧。",
+  #                    "kind": "desktop"}]}
   #    每条还可加可选 "story"（一图一故事：非空字符串，不填就没有；
   #    有 story 的图详情页在图下方显示“一图一故事”区块，系列页在图
   #    网格上方显示“辑首故事”区；--rebuild 只保留已有 story，不给
@@ -48,7 +57,8 @@
   1. 校验：原图存在、PIL 能读出尺寸、metadata 条数与图片数一致、分类/季节合法、
      系列信息合法、目标编号不与已有文件冲突——任何一项不过就直接退出，什么都不写。
   2. 每张原图转 WebP（quality=80；已是 WebP 的原样入库，不重复转码），
-     按现有最大编号继续排号（wp-21 起），存入 images/phone/。
+     按现有最大编号继续排号（wp-21 起），手机图存入 images/phone/，
+     kind="desktop" 的桌面图存入 images/desktop/。
   3. 新记录追加进 wallpapers.json（batch = 现有最大 batch + 1，series 指向
      新建或复用的系列；date 取当天日期，Asia/Shanghai 时区）；新建系列时 id
      按 sNN 顺延（如 s02），追加进 series 数组。
@@ -56,7 +66,9 @@
      关于页 pages/about.html、更新日志 pages/changelog.html、订阅源
      feed.xml 和 sitemap.xml（46 个 URL：首页 + 40 详情 + 2 系列
      + 教程页 + 关于页 + 更新日志；feed.xml 与 404.html 不进 sitemap）。
-     每张图另有一张 1080 宽省流量版 images/phone/small/wp-NN.webp（方向 4），
+     每张图另有一张省流量版（方向 4）：手机图 1080 宽
+     images/phone/small/wp-NN.webp，桌面图 1920 宽
+     images/desktop/small/wp-NN.webp，
      详情页含信息表（尺寸/文件大小/上传日期/系列/授权/生成模型/生成参数）
      与复制链接按钮（方向 5），有 story 的图在图下方另有“一图一故事”
      区块，系列页在网格上方另有“辑首故事”区（只取该系列有 story 的图），
@@ -112,6 +124,8 @@ SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSON_PATH = os.path.join(SITE_ROOT, "wallpapers.json")
 PHONE_DIR = os.path.join(SITE_ROOT, "images", "phone")
 SMALL_DIR = os.path.join(PHONE_DIR, "small")
+DESKTOP_DIR = os.path.join(SITE_ROOT, "images", "desktop")
+DESKTOP_SMALL_DIR = os.path.join(DESKTOP_DIR, "small")
 PAGES_DIR = os.path.join(SITE_ROOT, "pages")
 SITEMAP_PATH = os.path.join(SITE_ROOT, "sitemap.xml")
 FEED_PATH = os.path.join(SITE_ROOT, "feed.xml")
@@ -119,7 +133,9 @@ FEED_PATH = os.path.join(SITE_ROOT, "feed.xml")
 CATEGORIES = ("山水", "花木", "水景", "夜色")
 SEASONS = ("春", "夏", "秋", "冬", None)
 WEBP_QUALITY = 80
-SMALL_WIDTH = 1080  # 方向 4：省流量版统一 1080 宽，按原图比例算高
+SMALL_WIDTH = 1080  # 方向 4：手机省流量版统一 1080 宽，按原图比例算高
+DESKTOP_SMALL_WIDTH = 1920  # 桌面省流量版统一 1920 宽（16:9 即 1920×1080）
+KINDS = (None, "desktop")  # kind 只允许缺省（手机）或 "desktop"（桌面）
 SMALL_QUALITY = 78
 LICENSE_TEXT = "AI 生成 · 个人免费使用"
 
@@ -180,7 +196,7 @@ a.tag{{border:1px solid var(--line);background:var(--card);border-radius:999px;p
 nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}} nav a{{color:var(--accent);text-decoration:none;font-size:14px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s,color .2s}} nav a:hover{{border-color:var(--ink);color:var(--ink)}}
 footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}} .rel-grid{{grid-template-columns:repeat(2,1fr)}}}}
-</style>
+</style>{extra_style}
 </head>
 <body>
 <div class="topbar"><a class="back" href="../index.html">← 返回画廊</a><a class="brand" href="../index.html">{site_name}</a></div>
@@ -191,7 +207,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <figure><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}"></figure>
 {story_html}
 <div class="meta"><span>系列：{series_name}</span><span>分类：{category}</span>{season}<span>尺寸：{width}×{height}</span><span>第 {batch} 批</span></div>
-<p class="dl-wrap"><a class="dl" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图（{width}×{height}）</a></p>
+<p class="dl-wrap"><a class="dl" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图（{width}×{height}{dl_kind}）</a></p>
 {dl_alt_html}
 <p class="fav-wrap"><button class="fav" type="button" id="fav-btn">☆ 收藏这张</button> <span style="font-size:13px;color:var(--soft)">只保存在这台设备上</span></p>
 <script>(function(){{var KEY='ai-wallpaper-favs',id='{id}';var btn=document.getElementById('fav-btn');function load(){{try{{return JSON.parse(localStorage.getItem(KEY)||'[]');}}catch(e){{return [];}}}}function save(v){{try{{localStorage.setItem(KEY,JSON.stringify(v));}}catch(e){{}}}}function paint(){{var f=load();var on=f.indexOf(id)>=0;btn.textContent=on?'★ 已收藏':'☆ 收藏这张';btn.className=on?'fav on':'fav';}}btn.onclick=function(){{var f=load();var i=f.indexOf(id);if(i>=0){{f.splice(i,1);}}else{{f.push(id);}}save(f);paint();}};paint();}})();</script>
@@ -229,27 +245,30 @@ def fmt_size(kb):
     return f"{kb / 1024:.1f} MB" if kb >= 1024 else f"{kb} KB"
 
 
-def make_small(src_path, wid):
-    """方向 4：给一张原图生成 1080 宽省流量版。
+def make_small(src_path, wid, kind=None):
+    """方向 4：给一张原图生成省流量版（手机 1080 宽，桌面 1920 宽）。
 
     返回 (small_file, small_width, small_height, small_kb)。
-    small_file 为站内相对路径 images/phone/small/wp-NN.webp。
-    原图宽 <= 1080 时小图即原图（原样复制，不放大）。
+    small_file 为站内相对路径 images/phone/small/wp-NN.webp（桌面为
+    images/desktop/small/wp-NN.webp）。
+    原图宽 <= 目标宽时小图即原图（原样复制，不放大）。
     KB 口径与现有 JSON 一致：round(字节数 / 1024)。
     """
-    os.makedirs(SMALL_DIR, exist_ok=True)
-    target = os.path.join(SMALL_DIR, f"{wid}.webp")
+    desktop = kind == "desktop"
+    small_dir = DESKTOP_SMALL_DIR if desktop else SMALL_DIR
+    small_width = DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH
+    rel = f"images/{'desktop' if desktop else 'phone'}/small/{wid}.webp"
+    os.makedirs(small_dir, exist_ok=True)
+    target = os.path.join(small_dir, f"{wid}.webp")
     with Image.open(src_path) as im:
         w, h = im.size
-        if w <= SMALL_WIDTH:
+        if w <= small_width:
             shutil.copyfile(src_path, target)
-            return (f"images/phone/small/{wid}.webp", w, h,
-                    round(os.path.getsize(target) / 1024))
-        nh = round(SMALL_WIDTH * h / w)
-        im.convert("RGB").resize((SMALL_WIDTH, nh), Image.LANCZOS).save(
+            return (rel, w, h, round(os.path.getsize(target) / 1024))
+        nh = round(small_width * h / w)
+        im.convert("RGB").resize((small_width, nh), Image.LANCZOS).save(
             target, "WEBP", quality=SMALL_QUALITY)
-    return (f"images/phone/small/{wid}.webp", SMALL_WIDTH, nh,
-            round(os.path.getsize(target) / 1024))
+    return (rel, small_width, nh, round(os.path.getsize(target) / 1024))
 
 
 def backfill_small_and_sizes(data):
@@ -261,7 +280,7 @@ def backfill_small_and_sizes(data):
             w["file_size_kb"] = round(os.path.getsize(src) / 1024)
             n += 1
         if not w.get("small_file"):
-            small_file, sw, sh, skb = make_small(src, w["id"])
+            small_file, sw, sh, skb = make_small(src, w["id"], w.get("kind"))
             w["small_file"], w["small_width"] = small_file, sw
             w["small_height"], w["small_file_size_kb"] = sh, skb
             n += 1
@@ -429,16 +448,26 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         scored.append((0 if o.get("series") == w.get("series") else 1,
                        -shared, o["id"], o))
     scored.sort(key=lambda t: (t[0], t[1], t[2]))
+    related = [o for _, _, _, o in scored[:6]]
     related_html = "".join(
         f'<a class="rel-card" href="{o["id"]}.html">'
-        f'<img src="../{o["file"]}" alt="{o["title"]}" loading="lazy">'
+        f'<img{" class=\"desktop\"" if o.get("kind") == "desktop" else ""} '
+        f'src="../{o["file"]}" alt="{o["title"]}" loading="lazy">'
         f'<span>{o["title"]}</span></a>'
-        for _, _, _, o in scored[:6])
-    page_title = (f"{w['title']} | {w['width']}×{w['height']} 手机壁纸 | "
+        for o in related)
+    # kind 决定文案：缺省手机，desktop 桌面。手机文案与改造前逐字一致；
+    # 桌面专属样式只在桌面详情页（或推荐里有桌面图时）注入，手机页不带。
+    desktop = w.get("kind") == "desktop"
+    kind_label = "桌面壁纸" if desktop else "手机壁纸"
+    extra_style = ""
+    if desktop or any(o.get("kind") == "desktop" for o in related):
+        extra_style = ("\n<style>.rel-card img.desktop{aspect-ratio:16/9}"
+                       "</style>")
+    page_title = (f"{w['title']} | {w['width']}×{w['height']} {kind_label} | "
                   f"{site_name}")
-    meta_desc = (f"{w.get('caption') or ''} {w['title']}，{w['category']}手机壁纸，"
+    meta_desc = (f"{w.get('caption') or ''} {w['title']}，{w['category']}{kind_label}，"
                  f"{w['width']}×{w['height']}，AI 生成，免费下载。{site_name}。")
-    alt_text = f"{w['title']} {w['width']}×{w['height']} 手机壁纸"
+    alt_text = f"{w['title']} {w['width']}×{w['height']} {kind_label}"
     ld = {
         "@context": "https://schema.org",
         "@type": "ImageObject",
@@ -473,7 +502,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
             f'<p class="dl-alt">省流量版 '
             f'<a href="../{w["small_file"]}" '
             f'download="ai-wallpaper-{w["id"]}-small.webp">'
-            f'{w.get("small_width", SMALL_WIDTH)}×'
+            f'{w.get("small_width", DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH)}×'
             f'{w.get("small_height", "")} · '
             f'{fmt_size(w.get("small_file_size_kb"))}</a>'
             f'（适合流量下载）</p>')
@@ -483,7 +512,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     # 生成模型 / 生成参数（取 model/gen 字段；有 seed 时追加到生成参数后）。
     # 不写浏览/下载量（静态站没有真实计数，不造假数字）。
     rows = [
-        ("尺寸", f"{w['width']}×{w['height']}"),
+        ("尺寸", f"{w['width']}×{w['height']}"
+                 + ("（桌面壁纸）" if desktop else "")),
         ("原图大小", fmt_size(w.get("file_size_kb"))),
         ("上传日期", w.get("date") or ""),
         ("系列", series_name or ""),
@@ -492,7 +522,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     ]
     if w.get("small_file"):
         rows.insert(2, ("省流量版",
-                        f"{w.get('small_width', SMALL_WIDTH)}×"
+                        f"{w.get('small_width', DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH)}×"
                         f"{w.get('small_height', '')} · "
                         f"{fmt_size(w.get('small_file_size_kb'))}"))
     if w.get("model"):
@@ -516,7 +546,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         page_title=page_title, meta_desc=meta_desc, alt_text=alt_text,
         tags_html=tags_html, related_html=related_html,
         dl_alt_html=dl_alt_html, info_html=info_html,
-        story_html=story_html,
+        story_html=story_html, extra_style=extra_style,
+        dl_kind=" 桌面壁纸" if desktop else "",
     )
 
 
@@ -526,8 +557,8 @@ SERIES_TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{series_name} · {count} 张手机壁纸 | {site_name}</title>
-<meta name="description" content="{series_desc} {site_name}「{series_name}」系列，共 {count} 张 AI 水墨手机壁纸，免费下载。">
+<title>{series_name} · {count} 张{kind_label} | {site_name}</title>
+<meta name="description" content="{series_desc} {site_name}「{series_name}」系列，共 {count} 张 AI 水墨{kind_label}，免费下载。">
 <link rel="canonical" href="{base_url}/pages/series-{series_id}.html">
 <meta property="og:title" content="{series_name} · {site_name}">
 <meta property="og:description" content="{series_desc}">
@@ -562,7 +593,7 @@ p.count{{margin:10px 0 0;font-size:13.5px;letter-spacing:.1em;color:var(--soft)}
 .card{{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s}} .card:hover{{transform:translateY(-5px);box-shadow:0 16px 32px -16px rgba(31,35,39,.22)}} .card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .card .meta{{padding:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}} .card .meta b{{font-size:15px;font-weight:500}} .card .meta b a{{text-decoration:none}} .card .meta b a:hover{{color:var(--accent);text-decoration:underline}} .card .meta span{{font-size:12px;color:var(--faint);white-space:nowrap}}
 footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:640px){{h1{{font-size:32px}} .grid{{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}} .cover img{{width:140px}}}}
-</style>
+</style>{extra_style}
 </head>
 <body>
 <div class="topbar"><a class="back" href="../index.html">← 返回画廊</a><a class="brand" href="../index.html">{site_name}</a></div>
@@ -573,7 +604,7 @@ footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1p
 <p class="count">{count} 张 · 最近更新 {latest_date}</p>
 <div class="cover"><img src="../{cover_file}" alt="{cover_title}"><p>封面：{cover_title}</p></div>
 {series_story_html}
-<div class="grid">{cards_html}</div>
+<div class="grid{grid_class}">{cards_html}</div>
 </main>
 <footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于本站</a> · <a href="changelog.html">更新日志</a></footer>
 </body>
@@ -597,12 +628,32 @@ def build_series_pages(data, dry_run=False):
             continue
         cover = max(items, key=lambda w: (w.get("date") or "", w["id"]))
         latest = max(w.get("date") or "" for w in items)
+        desktop = s.get("kind") == "desktop"
         cards = "".join(
             f'<div class="card"><a href="{w["id"]}.html">'
-            f'<img src="../{w["file"]}" alt="{w["title"]}" loading="lazy">'
+            f'<img{" class=\"desktop\"" if w.get("kind") == "desktop" else ""} '
+            f'src="../{w["file"]}" alt="{w["title"]}" loading="lazy">'
             f'</a><div class="meta"><b><a href="{w["id"]}.html">'
             f'{w["title"]}</a></b><span>{w["width"]}×{w["height"]}</span>'
             f'</div></div>' for w in items)
+        # 桌面系列：网格卡 16/9、列宽放宽、封面/辑首图横版放大；
+        # 手机系列 extra_style/grid_class 为空，输出与改造前逐字一致。
+        if desktop or any(w.get("kind") == "desktop" for w in items):
+            extra_style = (
+                "\n<style>.grid.desktop{grid-template-columns:"
+                "repeat(auto-fill,minmax(320px,1fr))}"
+                ".grid.desktop .card img{aspect-ratio:16/9}"
+                ".card img.desktop{aspect-ratio:16/9}"
+                ".cover img{width:420px;max-width:100%}"
+                ".series-story img{width:300px;max-width:100%}"
+                "@media(max-width:640px){.grid.desktop{grid-template-columns:"
+                "repeat(auto-fill,minmax(240px,1fr))}.cover img{width:100%}"
+                ".series-story{flex-direction:column}"
+                ".series-story img{width:100%}}</style>")
+            grid_class = " desktop" if desktop else ""
+        else:
+            extra_style = ""
+            grid_class = ""
         # JSON-LD 深化：系列页是 CollectionPage，附 ItemList（图名 + 链接）。
         series_ld = {
             "@context": "https://schema.org",
@@ -646,7 +697,9 @@ def build_series_pages(data, dry_run=False):
             latest_date=latest, cover_file=cover["file"],
             cover_title=cover["title"], cards_html=cards,
             series_story_html=series_story_html,
-            base_url=base_url, site_name=site_name, json_ld=json_ld)
+            base_url=base_url, site_name=site_name, json_ld=json_ld,
+            kind_label="桌面壁纸" if desktop else "手机壁纸",
+            extra_style=extra_style, grid_class=grid_class)
         path = os.path.join(PAGES_DIR, f"series-{s['id']}.html")
         pages.append(path)
         if dry_run:
@@ -1056,8 +1109,13 @@ def validate_inputs(incoming, meta):
                 sys.exit("错误：metadata.json 的 series 必须含非空 name")
             if "desc" in s and not isinstance(s["desc"], str):
                 sys.exit("错误：metadata.json 的 series.desc 必须是字符串")
+            if s.get("kind") not in KINDS:
+                sys.exit(f"错误：metadata.json 的 series.kind 非法："
+                         f"{s.get('kind')!r}（只允许 \"desktop\" 或不填=手机）")
             series_info = {"name": str(s["name"]).strip(),
                            "desc": str(s.get("desc") or "")}
+            if s.get("kind") == "desktop":
+                series_info["kind"] = "desktop"
     else:
         sys.exit("错误：metadata.json 顶层必须是数组或对象")
     if len(entries) != len(files):
@@ -1086,6 +1144,9 @@ def validate_inputs(incoming, meta):
             if (not isinstance(e["seed"], int)
                     or isinstance(e["seed"], bool) or e["seed"] <= 0):
                 sys.exit(f"错误：metadata 第 {i + 1} 条 seed 必须是正整数")
+        if e.get("kind") not in KINDS:
+            sys.exit(f"错误：metadata 第 {i + 1} 条 kind 非法："
+                     f"{e.get('kind')!r}（只允许 \"desktop\" 或不填=手机）")
         if "story" in e and e["story"] is not None:
             if not isinstance(e["story"], str) or not e["story"].strip():
                 sys.exit(f"错误：metadata 第 {i + 1} 条 story 必须是非空字符串")
@@ -1126,6 +1187,8 @@ def resolve_series(data, series_info):
                 return s["id"], None
         new_s = {"id": next_series_id(series),
                  "name": series_info["name"], "desc": series_info["desc"]}
+        if series_info.get("kind") == "desktop":
+            new_s["kind"] = "desktop"
         return new_s["id"], new_s
     wallpapers = data.get("wallpapers", [])
     if not wallpapers:
@@ -1141,28 +1204,32 @@ def add_batch(incoming, meta, dry_run=False):
     """入库一批新图。返回新记录列表。"""
     data = load_data()
     wallpapers = data["wallpapers"]
+    # 先校验（含 kind 合法性）：校验不过直接退出，什么都不写。
+    files, entries, sizes, series_info = validate_inputs(incoming, meta)
     backfill_dates(data)  # 老记录缺 date 的先补上，随本次 save_data 一起写回
     backfill_small_and_sizes(data)  # 老记录缺小图/文件大小的先补上
     backfill_model_gen(data)  # 老记录缺 model/gen/seed 的按已核实映射补上
-    files, entries, sizes, series_info = validate_inputs(incoming, meta)
     start = max_number(wallpapers) + 1
     new_batch = max((w.get("batch") or 0) for w in wallpapers) + 1
     series_id, new_series = resolve_series(data, series_info)
-    os.makedirs(PHONE_DIR, exist_ok=True)
     today = today_str()
 
     plan = []
     for k, (path, e, (w, h)) in enumerate(zip(files, entries, sizes)):
         n = start + k
         wid = f"wp-{n:02d}"
-        target = os.path.join(PHONE_DIR, f"{wid}.webp")
+        desktop = e.get("kind") == "desktop"
+        target_dir = DESKTOP_DIR if desktop else PHONE_DIR
+        target = os.path.join(target_dir, f"{wid}.webp")
         if os.path.exists(target):
             sys.exit(f"错误：目标文件已存在，不会覆盖：{target}")
         plan.append({
             "id": wid, "title": e["title"], "category": e["category"],
             "season": e.get("season"), "batch": new_batch,
             "series": series_id, "date": today,
-            "file": f"images/phone/{wid}.webp", "width": w, "height": h,
+            "kind": "desktop" if desktop else None,
+            "file": f"images/{'desktop' if desktop else 'phone'}/{wid}.webp",
+            "width": w, "height": h,
             "caption": e.get("caption") or "", "src": path, "target": target,
             "tags": (e.get("tags") or
                      derive_tags(e["title"], e["category"], e.get("season"))),
@@ -1193,18 +1260,19 @@ def add_batch(incoming, meta, dry_run=False):
     if new_series is not None:
         data.setdefault("series", []).append(new_series)
     for p in plan:
+        os.makedirs(os.path.dirname(p["target"]), exist_ok=True)
         if p["src"].lower().endswith(".webp"):
             # 已是 WebP：原样入库，避免重复转码损失画质。
             shutil.copyfile(p["src"], p["target"])
         else:
             with Image.open(p["src"]) as im:
                 im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
-        small_file, sw, sh, skb = make_small(p["target"], p["id"])
+        small_file, sw, sh, skb = make_small(p["target"], p["id"], p.get("kind"))
         rec = {k: p[k] for k in
                ("id", "title", "category", "season", "batch",
                 "series", "date", "file", "width", "height",
                 "caption", "tags")}
-        for k in ("model", "gen", "seed", "story"):
+        for k in ("kind", "model", "gen", "seed", "story"):
             if p.get(k) is not None:
                 rec[k] = p[k]
         rec["file_size_kb"] = round(os.path.getsize(p["target"]) / 1024)

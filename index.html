@@ -65,6 +65,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .card{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line)}
 .card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card img.desktop{aspect-ratio:16/9}
 .card:hover img{transform:scale(1.05)}
 .card .meta{padding:14px 14px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .card .meta b{font-size:15px;font-weight:500;letter-spacing:.02em}
@@ -91,6 +92,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .banner.show{display:flex}
 .banner .phone{flex:0 0 150px}
 .banner .phone img{width:150px;aspect-ratio:9/19.5;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--line-soft);box-shadow:0 16px 32px -16px rgba(31,35,39,.3)}
+.banner.desktop .phone{flex:0 0 420px;max-width:100%}
+.banner.desktop .phone img{width:420px;max-width:100%;aspect-ratio:16/9}
 .banner .txt{flex:1;min-width:0;text-align:left}
 .banner .txt .eyebrow{justify-content:flex-start}
 .banner .txt .eyebrow::after{display:none}
@@ -110,6 +113,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .series-card{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
 .series-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line)}
 .series-card img{width:74px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block;background:#ece5cf}
+.series-card img.desktop{width:132px;aspect-ratio:16/9}
 .series-card b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.08em}
 .series-card span{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--soft);margin-top:4px;line-height:1.7}
 
@@ -155,6 +159,8 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
   .lede{font-size:15px}
   .banner{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 20px}
   .banner .phone{flex:none}
+  .banner.desktop .phone{width:100%}
+  .banner.desktop .phone img{width:100%}
   .banner h2{font-size:24px}
   .search-box{width:100%}
   .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
@@ -183,6 +189,11 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
   </div>
   <div class="toolbar">
+    <div class="filter-group"><span class="filter-label">设备</span>
+      <div class="filters" id="kind-filters">
+<button class="on" data-f="all">全部</button><button data-f="phone">手机</button><button data-f="desktop">桌面</button>
+      </div>
+    </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
 <button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button>
@@ -229,7 +240,7 @@ const grid = document.getElementById('grid'),
       lbdl = document.getElementById('lbdl'),
       lbdetail = document.getElementById('lbdetail');
 let W = [], S = [], cur = 0, shown = [];
-let catF = 'all', serF = 'all', tagF = null, q = '';
+let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '';
 const HOT_TAGS = ['山水', '红枫', '夜色'];
 const tagList = w => w.tags || [];
 
@@ -262,7 +273,9 @@ function updateFavUI() {
 
 function applyFilters() {
   const needle = q.trim();
-  const list = W.filter(w => (catF === 'all' || w.category === catF)
+  const list = W.filter(w => (kindF === 'all'
+      || (kindF === 'desktop' ? w.kind === 'desktop' : w.kind !== 'desktop'))
+    && (catF === 'all' || w.category === catF)
     && (serF === 'all' || w.series === serF)
     && (!tagF || tagList(w).includes(tagF))
     && (!favOnly || favs.indexOf(w.id) >= 0)
@@ -282,13 +295,14 @@ function updateTagStatus(n) {
   el.classList.add('show');
 }
 
-// 筛选状态写进 URL（可分享/可深链）：?tag= / ?category= / ?series=
+// 筛选状态写进 URL（可分享/可深链）：?tag= / ?category= / ?series= / ?kind=
 // 搜索词不同步 URL（避免分享链接带搜索词）。
 function syncUrl() {
   const p = new URLSearchParams();
   if (tagF) p.set('tag', tagF);
   if (catF !== 'all') p.set('category', catF);
   if (serF !== 'all') p.set('series', serF);
+  if (kindF !== 'all') p.set('kind', kindF);
   const qs = p.toString();
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
 }
@@ -312,11 +326,12 @@ function clearTagAndSearch() {
 function openWallpaper(w) {
   let i = shown.indexOf(w);
   if (i < 0) {
-    catF = 'all'; serF = 'all'; tagF = null; q = '';
+    catF = 'all'; serF = 'all'; kindF = 'all'; tagF = null; q = '';
     const box = document.getElementById('q');
     if (box) box.value = '';
     document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
     document.querySelectorAll('#series-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+    document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
     syncUrl();
     applyFilters();
     i = shown.indexOf(w);
@@ -352,7 +367,7 @@ function render(list) {
     const d = document.createElement('div');
     d.className = 'card';
     const eager = i < 4;
-    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
+    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img${w.kind === 'desktop' ? ' class="desktop"' : ''} ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
     d.onclick = () => openLb(i);
     d.querySelector('.fav-btn').onclick = e => {
       e.stopPropagation();
@@ -375,6 +390,7 @@ function openLb(i) {
   lbtext.textContent = `${i + 1}/${shown.length} · ${w.title} · ${w.width}×${w.height}`;
   lbdl.href = w.file;
   lbdl.setAttribute('download', `ai-wallpaper-${w.id}.webp`);
+  lbdl.textContent = `下载原图（${w.width}×${w.height} ${w.kind === 'desktop' ? '桌面壁纸' : '手机壁纸'}）`;
   const lbs = document.getElementById('lbsmall');
   if (w.small_file) {
     lbs.style.display = '';
@@ -403,6 +419,14 @@ document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
   catF = b.dataset.f;
+  syncUrl();
+  applyFilters();
+});
+
+document.querySelectorAll('#kind-filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#kind-filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  kindF = b.dataset.f;
   syncUrl();
   applyFilters();
 });
@@ -438,6 +462,8 @@ function buildBanner() {
   const view = document.getElementById('banner-view');
   view.textContent = `查看${latestSeries.name}系列`;
   view.href = `?series=${latestSeries.id}`;
+  banner.classList.toggle('desktop',
+    latestSeries.kind === 'desktop' || cover.kind === 'desktop');
   banner.classList.add('show');
 }
 
@@ -453,7 +479,7 @@ function buildSeriesCards() {
     const a = document.createElement('a');
     a.className = 'series-card';
     a.href = `pages/series-${s.id}.html`;
-    a.innerHTML = `<img src="${cover.file}" alt="${s.name}系列封面：${cover.title}" loading="lazy">` +
+    a.innerHTML = `<img${(s.kind === 'desktop' || cover.kind === 'desktop') ? ' class="desktop"' : ''} src="${cover.file}" alt="${s.name}系列封面：${cover.title}" loading="lazy">` +
       `<span><b>${s.name}</b><span>${items.length} 张 · 最近更新 ${latest}</span>` +
       `<span>${s.desc || ''}</span></span>`;
     box.appendChild(a);
@@ -516,7 +542,7 @@ fetch('wallpapers.json')
       applyFilters();
       if (favOnly) document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    // 深链：读 URL 参数 ?tag= / ?category= / ?series=，命中则过滤并高亮状态。
+    // 深链：读 URL 参数 ?tag= / ?category= / ?series= / ?kind=，命中则过滤并高亮状态。
     // 搜索词不同步 URL，这里不读 ?q=。
     const params = new URLSearchParams(location.search);
     const pTag = params.get('tag');
@@ -525,6 +551,11 @@ fetch('wallpapers.json')
     if (pCat && ['山水', '花木', '水景', '夜色'].includes(pCat)) {
       catF = pCat;
       document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pCat));
+    }
+    const pKind = params.get('kind');
+    if (pKind && ['phone', 'desktop'].includes(pKind)) {
+      kindF = pKind;
+      document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pKind));
     }
     const pSer = params.get('series');
     if (pSer && S.some(s => s.id === pSer)) {
