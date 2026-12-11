@@ -62,6 +62,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 .grid{position:relative;margin:22px 0 8px}
+.load-more{text-align:center;margin:26px 0 6px}
+.load-more button{padding:12px 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;letter-spacing:.14em;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
+.load-more button:hover{border-color:var(--seal);color:var(--seal);transform:translateY(-2px)}
+.load-more p{margin:10px 0 0;font-size:12.5px;letter-spacing:.06em;color:var(--soft)}
 .grid .card{position:absolute;top:0;left:0}
 .card{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line)}
@@ -220,6 +224,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
   <div class="series-cards" id="series-cards"></div>
   <div class="tag-status" id="tag-status"></div>
   <div class="grid" id="grid"></div>
+  <div class="load-more" id="load-more" style="display:none"><button type="button" id="load-more-btn">加载更多</button><p id="load-more-info"></p></div>
   <section>
     <div class="section-head">
       <p class="eyebrow">AI EXPERIMENTS</p>
@@ -239,7 +244,8 @@ const grid = document.getElementById('grid'),
       lbtext = document.getElementById('lbtext'),
       lbdl = document.getElementById('lbdl'),
       lbdetail = document.getElementById('lbdetail');
-let W = [], S = [], cur = 0, shown = [];
+let W = [], S = [], cur = 0, shown = [], visibleCount = 24;
+const PAGE_SIZE = 24;
 let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '';
 const HOT_TAGS = ['山水', '红枫', '夜色'];
 const tagList = w => w.tags || [];
@@ -378,9 +384,14 @@ window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayoutAll);
 
 function render(list) {
-  grid.innerHTML = '';
   shown = list;
-  if (!list.length) {
+  visibleCount = PAGE_SIZE;
+  drawCards();
+}
+function drawCards() {
+  const list = shown.slice(0, visibleCount);
+  grid.innerHTML = '';
+  if (!shown.length) {
     const hint = favOnly
       ? '还没有收藏，点卡片上的星标试试。'
       : tagF
@@ -390,13 +401,14 @@ function render(list) {
         : '没有符合条件的壁纸，试试「山水 / 红枫 / 夜色」。');
     grid.innerHTML = `<div class="empty"><p>${hint}</p><div class="hot">${HOT_TAGS.map(t => `<button type="button" onclick="setTag('${t}')">${t}</button>`).join('')}</div></div>`;
     layoutMasonry(grid);
+    updateLoadMore();
     return;
   }
   list.forEach((w, i) => {
     const d = document.createElement('div');
     d.className = 'card';
     const eager = i < 4;
-    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img${w.kind === 'desktop' ? ' class="desktop"' : ''} ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
+    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img${w.kind === 'desktop' ? ' class="desktop"' : ''} ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.small_file || w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
     d.onclick = () => openLb(i);
     d.querySelector('.fav-btn').onclick = e => {
       e.stopPropagation();
@@ -410,7 +422,22 @@ function render(list) {
     grid.appendChild(d);
   });
   layoutMasonry(grid);
+  updateLoadMore();
 }
+function updateLoadMore() {
+  const wrap = document.getElementById('load-more');
+  if (!wrap) return;
+  if (shown.length > visibleCount) {
+    wrap.style.display = '';
+    document.getElementById('load-more-info').textContent = `已显示 ${visibleCount} / 共 ${shown.length} 张`;
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+document.getElementById('load-more-btn').onclick = () => {
+  visibleCount += PAGE_SIZE;
+  drawCards();
+};
 
 function openLb(i) {
   cur = i;
