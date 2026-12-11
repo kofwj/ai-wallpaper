@@ -211,6 +211,11 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
       <button class="tool-btn" id="random-btn" type="button">随机一张</button>
       <button class="tool-btn" id="today-btn" type="button">今日壁纸</button>
     </div>
+    <div class="filter-group"><span class="filter-label">排序</span>
+      <div class="filters" id="sort-filters">
+<button class="on" data-f="new">最新</button><button data-f="old">最早</button><button data-f="random">随机</button>
+      </div>
+    </div>
     <div class="filter-group"><span class="filter-label">收藏</span>
       <button class="tool-btn" id="fav-filter" type="button">我的收藏（0）</button>
       <span class="fav-note">只保存在这台设备上</span>
@@ -246,7 +251,7 @@ const grid = document.getElementById('grid'),
       lbdetail = document.getElementById('lbdetail');
 let W = [], S = [], cur = 0, shown = [], visibleCount = 24;
 const PAGE_SIZE = 24;
-let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '';
+let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '', sortF = 'new';
 const HOT_TAGS = ['山水', '红枫', '夜色'];
 const tagList = w => w.tags || [];
 
@@ -287,6 +292,18 @@ function applyFilters() {
     && (!favOnly || favs.indexOf(w.id) >= 0)
     && (!needle || w.title.includes(needle) || w.category.includes(needle)
         || tagList(w).some(t => t.includes(needle))));
+  const num = w => parseInt(w.id.replace('wp-', ''), 10);
+  if (sortF === 'new') {
+    const sIdx = id => S.findIndex(s => s.id === id);
+    list.sort((a, b) => sIdx(b.series) - sIdx(a.series) || num(a) - num(b));
+  } else if (sortF === 'old') {
+    list.sort((a, b) => num(a) - num(b));
+  } else {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
   render(list);
   updateTagStatus(list.length);
 }
@@ -309,6 +326,7 @@ function syncUrl() {
   if (catF !== 'all') p.set('category', catF);
   if (serF !== 'all') p.set('series', serF);
   if (kindF !== 'all') p.set('kind', kindF);
+  if (sortF !== 'new') p.set('sort', sortF);
   const qs = p.toString();
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
 }
@@ -488,6 +506,14 @@ document.querySelectorAll('#kind-filters button').forEach(b => b.onclick = () =>
   applyFilters();
 });
 
+document.querySelectorAll('#sort-filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sort-filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  sortF = b.dataset.f;
+  syncUrl();
+  applyFilters();
+});
+
 // 方向 6：本周上新横幅——取 date 最大的系列（并列取 id 最大者），
 // 封面为该系列最新一张；全部文案从 JSON 算，不写死系列名/张数/日期。
 function buildBanner() {
@@ -613,6 +639,11 @@ fetch('wallpapers.json')
     if (pKind && ['phone', 'desktop'].includes(pKind)) {
       kindF = pKind;
       document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pKind));
+    }
+    const pSort = params.get('sort');
+    if (pSort && ['old', 'random'].includes(pSort)) {
+      sortF = pSort;
+      document.querySelectorAll('#sort-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pSort));
     }
     const pSer = params.get('series');
     if (pSer && S.some(s => s.id === pSer)) {
