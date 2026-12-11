@@ -4251,7 +4251,7 @@
    "batch": 9,
    "series": "s09",
    "date": "2026-12-11",
-   "file": "images/square/orange-cat-dried-fish.webp",
+   "file": "images/square/orange-cat-hugging-fish.webp",
    "width": 1600,
    "height": 1600,
    "caption": "橘猫表情头像，1600×1600。",
@@ -4263,13 +4263,13 @@
    "kind": "square",
    "model": "Stable Diffusion XL + Real-ESRGAN",
    "gen": "SDXL 1024×1024（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1600×1600",
-   "seed": 9004,
+   "seed": 9304,
    "story": "橘猫抱着小鱼干，坐得笔直。\n\n这是它今天最大的收获。\n\n知足的人，抱得住幸福。",
-   "file_size_kb": 200,
-   "small_file": "images/square/small/orange-cat-dried-fish.webp",
+   "file_size_kb": 179,
+   "small_file": "images/square/small/orange-cat-hugging-fish.webp",
    "small_width": 1080,
    "small_height": 1080,
-   "small_file_size_kb": 86
+   "small_file_size_kb": 83
   },
   {
    "id": "wp-149",
