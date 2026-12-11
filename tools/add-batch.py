@@ -1045,6 +1045,61 @@ def build_sitemap(wallpapers, base_url, series=None):
     return "\n".join(lines) + "\n"
 
 
+def inject_home_data(data):
+    """把精简版首页数据内联进 index.html（治 CLS：免 fetch 等待，解析期即渲染）。
+
+    只带首页用得上的字段（不带 story/caption/model/gen），体积约全量 1/3。
+    index.html 里没有占位标记时跳过，不报错。
+    """
+    index_path = os.path.join(SITE_ROOT, "index.html")
+    if not os.path.exists(index_path):
+        return
+    html = open(index_path, encoding="utf-8").read()
+    start, end = "/*HOME_DATA_START*/", "/*HOME_DATA_END*/"
+    if start not in html or end not in html:
+        return
+    keep = ("id", "title", "category", "series", "kind", "width", "height",
+            "file", "small_file", "small_width", "small_height",
+            "small_file_size_kb", "tags", "date")
+    slim = {
+        "site": data.get("site") or {},
+        "series": data.get("series") or [],
+        "extras": data.get("extras") or [],
+        "wallpapers": [{k: w[k] for k in keep if k in w}
+                       for w in data.get("wallpapers", [])],
+    }
+    payload = json.dumps(slim, ensure_ascii=False, separators=(",", ":"))
+    payload = payload.replace("</", "<\\/")
+    head, rest = html.split(start, 1)
+    _, tail = rest.split(end, 1)
+    html = head + start + payload + end + tail
+    # LCP：预加载最新辑封面小图（与首页 buildBanner 同口径选封面）
+    ps, pe = "<!--BANNER_PRELOAD_START-->", "<!--BANNER_PRELOAD_END-->"
+    if ps in html and pe in html:
+        wallpapers = data.get("wallpapers", [])
+        latest_series, latest_date = None, ""
+        for srec in data.get("series", []):
+            items = [w for w in wallpapers if w.get("series") == srec["id"]]
+            if not items:
+                continue
+            d = max(w.get("date") or "" for w in items)
+            if d > latest_date or (d == latest_date and latest_series
+                                   and srec["id"] > latest_series["id"]):
+                latest_series, latest_date = srec, d
+        link = ""
+        if latest_series:
+            items = [w for w in wallpapers
+                     if w.get("series") == latest_series["id"]]
+            cover = max(items, key=lambda w: (w.get("date") or "", w["id"]))
+            href = cover.get("small_file") or cover["file"]
+            link = (f'<link rel="preload" as="image" href="{href}" '
+                    f'fetchpriority="high">')
+        head, rest = html.split(ps, 1)
+        _, tail = rest.split(pe, 1)
+        html = head + ps + link + pe + tail
+    open(index_path, "w", encoding="utf-8").write(html)
+
+
 def rebuild_pages(data, dry_run=False):
     """按当前 wallpapers.json 重建全部详情页和 sitemap。
 
@@ -1081,6 +1136,7 @@ def rebuild_pages(data, dry_run=False):
     else:
         with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
             f.write(sitemap)
+        inject_home_data(data)
     return pages + series_pages + about_pages + changelog_pages, SITEMAP_PATH
 
 
