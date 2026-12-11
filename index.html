@@ -167,7 +167,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
 <header class="hero">
   <p class="eyebrow">AI WALLPAPER LIBRARY</p>
   <h1><span id="sitename">AI 壁纸库</span><span class="seal-tag">每周上新</span></h1>
-  <p class="lede">极简东方水墨，专为手机而作。</p>
+  <p class="lede">极简东方水墨，从手机开始。</p>
   <p class="sub" id="sub">持续更新的 AI 壁纸 · 每周上新 · AI 生成 · 免费下载 · 点图看大图</p>
 </header>
 <div class="rule"><i></i></div>
@@ -352,7 +352,7 @@ function render(list) {
     const d = document.createElement('div');
     d.className = 'card';
     const eager = i < 4;
-    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.file}" alt="${w.title}" width="${w.width}" height="${w.height}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
+    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
     d.onclick = () => openLb(i);
     d.querySelector('.fav-btn').onclick = e => {
       e.stopPropagation();
