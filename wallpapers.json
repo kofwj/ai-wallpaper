@@ -27,7 +27,21 @@
       "width": 1152,
       "height": 2048,
       "caption": "雾起青山，一松独立，看尽晨光初醒。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "晨雾",
+        "青山",
+        "孤松"
+      ],
+      "small_file": "images/phone/small/wp-01.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 235,
+      "small_file_size_kb": 46,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成",
+      "story": "雾是夜里悄悄漫上来的。到了清晨，整座山只剩下一松，和松脚下的一点青。\n\n樵夫说，这松站了几十年，雾来了它不躲，风过了它不追，只是把根再往石头缝里扎深一点。\n\n山下的人起得晚，等第一缕光爬上松顶，雾就散了，青山还是青山。\n\n你若把这张图设成壁纸，每天点亮屏幕，都是雾散之后的样子。"
     },
     {
       "id": "wp-02",
@@ -40,7 +54,19 @@
       "width": 1152,
       "height": 2048,
       "caption": "雪落无声，群山披素，天地一色清。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "雪后",
+        "山峦"
+      ],
+      "small_file": "images/phone/small/wp-02.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 237,
+      "small_file_size_kb": 49,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-03",
@@ -53,7 +79,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "红枫映溪，秋水东流，一叶知秋意。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "秋日",
+        "红枫",
+        "溪流"
+      ],
+      "small_file": "images/phone/small/wp-03.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 443,
+      "small_file_size_kb": 96,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-04",
@@ -66,7 +105,19 @@
       "width": 1120,
       "height": 2240,
       "caption": "月挂中天，湖光如镜，夜色正清凉。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "月夜",
+        "山湖"
+      ],
+      "small_file": "images/phone/small/wp-04.webp",
+      "small_width": 1080,
+      "small_height": 2160,
+      "file_size_kb": 283,
+      "small_file_size_kb": 64,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-05",
@@ -79,7 +130,19 @@
       "width": 1152,
       "height": 2048,
       "caption": "云海翻涌，日出东方，金光洒满峰峦。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "云海",
+        "日出"
+      ],
+      "small_file": "images/phone/small/wp-05.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 227,
+      "small_file_size_kb": 45,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-06",
@@ -92,7 +155,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "桃花开满山谷，春风十里，落英缤纷。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "春日",
+        "桃花",
+        "山谷"
+      ],
+      "small_file": "images/phone/small/wp-06.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 447,
+      "small_file_size_kb": 108,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-07",
@@ -105,7 +181,20 @@
       "width": 1008,
       "height": 2128,
       "caption": "竹影摇曳，夏风习习，小径通幽处。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "夏日",
+        "竹林",
+        "小径"
+      ],
+      "small_file": "images/phone/small/wp-07.webp",
+      "small_width": 1080,
+      "small_height": 2280,
+      "file_size_kb": 434,
+      "small_file_size_kb": 125,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-08",
@@ -118,7 +207,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "红梅傲雪，暗香浮动，寒冬也有暖色。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "冬日",
+        "红梅",
+        "雪枝"
+      ],
+      "small_file": "images/phone/small/wp-08.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 267,
+      "small_file_size_kb": 57,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-09",
@@ -131,7 +233,19 @@
       "width": 1152,
       "height": 2048,
       "caption": "飞瀑直下，山涧轰鸣，水声洗去尘心。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "山涧",
+        "瀑布"
+      ],
+      "small_file": "images/phone/small/wp-09.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 373,
+      "small_file_size_kb": 78,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-10",
@@ -144,7 +258,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "芦苇摇曳，黄昏湖畔，晚霞染尽天边。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "湖畔",
+        "芦苇",
+        "黄昏"
+      ],
+      "small_file": "images/phone/small/wp-10.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 330,
+      "small_file_size_kb": 75,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-11",
@@ -157,7 +284,19 @@
       "width": 1008,
       "height": 2128,
       "caption": "晨光洒落层层梯田，山间一片金黄。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "梯田",
+        "晨光"
+      ],
+      "small_file": "images/phone/small/wp-11.webp",
+      "small_width": 1080,
+      "small_height": 2280,
+      "file_size_kb": 339,
+      "small_file_size_kb": 76,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-12",
@@ -170,7 +309,20 @@
       "width": 1120,
       "height": 2240,
       "caption": "雨后初霁，云雾缭绕，青山更显苍翠。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "雨后",
+        "青山",
+        "云雾"
+      ],
+      "small_file": "images/phone/small/wp-12.webp",
+      "small_width": 1080,
+      "small_height": 2160,
+      "file_size_kb": 304,
+      "small_file_size_kb": 65,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-13",
@@ -183,7 +335,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "古寺隐于秋林，钟声悠远，心境空明。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "山寺",
+        "钟声",
+        "秋林"
+      ],
+      "small_file": "images/phone/small/wp-13.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 395,
+      "small_file_size_kb": 87,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-14",
@@ -196,7 +361,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "孤舟江上，渔火点点，夜色温柔。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "江面",
+        "孤舟",
+        "渔火"
+      ],
+      "small_file": "images/phone/small/wp-14.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 185,
+      "small_file_size_kb": 32,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-15",
@@ -209,7 +387,20 @@
       "width": 1008,
       "height": 2240,
       "caption": "野花开满高山草甸，夏日山风轻拂。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "高山",
+        "草甸",
+        "野花"
+      ],
+      "small_file": "images/phone/small/wp-15.webp",
+      "small_width": 1080,
+      "small_height": 2400,
+      "file_size_kb": 300,
+      "small_file_size_kb": 74,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-16",
@@ -222,7 +413,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "雾锁松林，山道蜿蜒，一步一风景。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "松林",
+        "雾中",
+        "山道"
+      ],
+      "small_file": "images/phone/small/wp-16.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 440,
+      "small_file_size_kb": 112,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-17",
@@ -235,7 +439,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "雪夜小屋，灯笼暖光，归家的方向。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "雪夜",
+        "小屋",
+        "灯笼"
+      ],
+      "small_file": "images/phone/small/wp-17.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 308,
+      "small_file_size_kb": 75,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-18",
@@ -248,7 +465,19 @@
       "width": 1120,
       "height": 2240,
       "caption": "春江潮水连海平，花月相映，夜色如诗。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "春江",
+        "花月夜"
+      ],
+      "small_file": "images/phone/small/wp-18.webp",
+      "small_width": 1080,
+      "small_height": 2160,
+      "file_size_kb": 458,
+      "small_file_size_kb": 111,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-19",
@@ -261,7 +490,19 @@
       "width": 1008,
       "height": 2128,
       "caption": "仙鹤飞越云端，翱翔于群山之上。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "云端",
+        "飞鹤"
+      ],
+      "small_file": "images/phone/small/wp-19.webp",
+      "small_width": 1080,
+      "small_height": 2280,
+      "file_size_kb": 264,
+      "small_file_size_kb": 70,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-20",
@@ -274,7 +515,20 @@
       "width": 1152,
       "height": 2048,
       "caption": "落日熔金，归帆远影，江天一色。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "远山",
+        "归帆",
+        "落日"
+      ],
+      "small_file": "images/phone/small/wp-20.webp",
+      "small_width": 1080,
+      "small_height": 1920,
+      "file_size_kb": 300,
+      "small_file_size_kb": 63,
+      "model": "内置生图工具",
+      "gen": "内置工具直接生成"
     },
     {
       "id": "wp-21",
@@ -287,7 +541,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "樱花铺满山径，春风过处，花瓣如雨。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "春日",
+        "樱花",
+        "小径",
+        "春"
+      ],
+      "small_file": "images/phone/small/wp-21.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 245,
+      "small_file_size_kb": 122,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "story": "这条小径每年只粉一次。花开的时候，风一过，花瓣就落在石板上，走一步，响一声——不是脚步声，是春天在数数。\n\n山里没有人催你。你慢慢走，花就慢慢落；你停下来，花也陪你停一会儿。\n\n走到小径尽头，回头看，来路已经是一条粉色的河。\n\n这一辑的四季，就从这条小径开始。"
     },
     {
       "id": "wp-22",
@@ -300,7 +569,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "烟雨江南，石桥卧波，柳丝拂水。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "春雨",
+        "江南",
+        "烟柳",
+        "春"
+      ],
+      "small_file": "images/phone/small/wp-22.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 179,
+      "small_file_size_kb": 91,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1002
     },
     {
       "id": "wp-23",
@@ -313,7 +597,21 @@
       "width": 1440,
       "height": 3120,
       "caption": "桃花深处有人家，溪水潺潺出山来。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "春山",
+        "桃花源",
+        "春"
+      ],
+      "small_file": "images/phone/small/wp-23.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 295,
+      "small_file_size_kb": 141,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1003
     },
     {
       "id": "wp-24",
@@ -326,7 +624,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "满野金黄铺到天边，农舍静卧花海间。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "春野",
+        "油菜",
+        "花田",
+        "春"
+      ],
+      "small_file": "images/phone/small/wp-24.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 404,
+      "small_file_size_kb": 173,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1004
     },
     {
       "id": "wp-25",
@@ -339,7 +652,21 @@
       "width": 1440,
       "height": 3120,
       "caption": "溪水载着落花走，春光一路向山外。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "春溪",
+        "落花",
+        "春"
+      ],
+      "small_file": "images/phone/small/wp-25.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 402,
+      "small_file_size_kb": 187,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1005
     },
     {
       "id": "wp-26",
@@ -352,7 +679,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "月上荷塘，萤火未明，花香先到。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "夏夜",
+        "萤火",
+        "荷塘",
+        "夏"
+      ],
+      "small_file": "images/phone/small/wp-26.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 116,
+      "small_file_size_kb": 57,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1006
     },
     {
       "id": "wp-27",
@@ -365,7 +707,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "竹影摇风，蝉鸣声声，夏日正长。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "夏日",
+        "蝉鸣",
+        "翠竹",
+        "夏"
+      ],
+      "small_file": "images/phone/small/wp-27.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 300,
+      "small_file_size_kb": 165,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1007
     },
     {
       "id": "wp-28",
@@ -378,7 +735,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "云雾锁青山，飞瀑落九天。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "夏山",
+        "云雾",
+        "飞瀑",
+        "夏"
+      ],
+      "small_file": "images/phone/small/wp-28.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 204,
+      "small_file_size_kb": 105,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1008
     },
     {
       "id": "wp-29",
@@ -391,7 +763,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "星河垂入山湖，夜色静得能听见水声。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "夏夜",
+        "星空",
+        "山湖",
+        "夏"
+      ],
+      "small_file": "images/phone/small/wp-29.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 186,
+      "small_file_size_kb": 90,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1009
     },
     {
       "id": "wp-30",
@@ -404,7 +791,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "晚霞烧红海天，孤舟载着落日归。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "夏日",
+        "海边",
+        "晚霞",
+        "夏"
+      ],
+      "small_file": "images/phone/small/wp-30.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 182,
+      "small_file_size_kb": 92,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1010
     },
     {
       "id": "wp-31",
@@ -417,7 +819,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "银杏金黄落满阶，古寺钟声穿云来。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "秋日",
+        "银杏",
+        "古寺",
+        "秋"
+      ],
+      "small_file": "images/phone/small/wp-31.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 190,
+      "small_file_size_kb": 90,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1011
     },
     {
       "id": "wp-32",
@@ -430,7 +847,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "红叶满溪谷，秋水共长天。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "花木",
+        "秋山",
+        "红叶",
+        "溪谷",
+        "秋"
+      ],
+      "small_file": "images/phone/small/wp-32.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 219,
+      "small_file_size_kb": 110,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1012
     },
     {
       "id": "wp-33",
@@ -443,7 +875,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "明月当空，桂香浮动，秋夜正好。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "秋夜",
+        "明月",
+        "桂花",
+        "秋"
+      ],
+      "small_file": "images/phone/small/wp-33.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 292,
+      "small_file_size_kb": 140,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1013
     },
     {
       "id": "wp-34",
@@ -456,7 +903,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "稻浪金黄翻到山脚，丰收的味道扑面来。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "秋田",
+        "金色",
+        "稻浪",
+        "秋"
+      ],
+      "small_file": "images/phone/small/wp-34.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 474,
+      "small_file_size_kb": 218,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1014
     },
     {
       "id": "wp-35",
@@ -469,7 +931,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "芦苇萧萧，晚舟归来，秋水共天一色。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "水景",
+        "秋日",
+        "芦苇",
+        "晚舟",
+        "秋"
+      ],
+      "small_file": "images/phone/small/wp-35.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 163,
+      "small_file_size_kb": 86,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1015
     },
     {
       "id": "wp-36",
@@ -482,7 +959,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "雪松立寒江，孤舟破寂静。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "冬日",
+        "雪松",
+        "寒江",
+        "冬"
+      ],
+      "small_file": "images/phone/small/wp-36.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 258,
+      "small_file_size_kb": 123,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1016
     },
     {
       "id": "wp-37",
@@ -495,7 +987,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "红灯笼照亮雪夜，梅花香里是人间烟火。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "冬夜",
+        "梅花",
+        "灯笼",
+        "冬"
+      ],
+      "small_file": "images/phone/small/wp-37.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 230,
+      "small_file_size_kb": 115,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1017
     },
     {
       "id": "wp-38",
@@ -508,7 +1015,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "雪原茫茫，孤村数户，炊烟袅袅。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "冬日",
+        "雪原",
+        "孤村",
+        "冬"
+      ],
+      "small_file": "images/phone/small/wp-38.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 208,
+      "small_file_size_kb": 109,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1018
     },
     {
       "id": "wp-39",
@@ -521,7 +1043,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "雾凇初日，群山披银，冬日第一缕光。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "山水",
+        "冬山",
+        "雾凇",
+        "日出",
+        "冬"
+      ],
+      "small_file": "images/phone/small/wp-39.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 193,
+      "small_file_size_kb": 95,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1019
     },
     {
       "id": "wp-40",
@@ -534,7 +1071,22 @@
       "width": 1440,
       "height": 3120,
       "caption": "雪落无声，暖屋灯黄，冬夜最温柔。",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "tags": [
+        "夜色",
+        "冬夜",
+        "暖屋",
+        "雪落",
+        "冬"
+      ],
+      "small_file": "images/phone/small/wp-40.webp",
+      "small_width": 1080,
+      "small_height": 2340,
+      "file_size_kb": 200,
+      "small_file_size_kb": 93,
+      "model": "Stable Diffusion XL + Real-ESRGAN",
+      "gen": "SDXL 768×1664（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1440×3120",
+      "seed": 1020
     }
   ],
   "extras": [

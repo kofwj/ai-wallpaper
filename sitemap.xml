@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/series-s01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-20.webp</image:loc><image:title>山水之间</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/series-s02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-40.webp</image:loc><image:title>四季</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://images.anemy.org/pages/wp-01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-01.webp</image:loc><image:title>晨雾青山孤松</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-02.webp</image:loc><image:title>雪后山峦</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-03.webp</image:loc><image:title>秋日红枫溪流</image:title></image:image></url>
