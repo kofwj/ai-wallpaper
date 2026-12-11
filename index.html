@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山水之间 · AI 壁纸</title>
+<meta name="description" content="20 张极简东方水墨山水手机壁纸，免费下载。AI 生成，竖构图，无文字。">
+<style>
+:root{--paper:#f4efe4;--card:#faf7ef;--ink:#23272b;--soft:#565d63;--line:#d9d0ba;--seal:#b3372c;--accent:#33526b}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif}
+header{max-width:1080px;margin:0 auto;padding:48px 20px 8px} h1{font-family:"Noto Serif SC",serif;font-size:42px;margin:0}
+h1 span{color:var(--seal)} p.sub{color:var(--soft);margin:10px 0 0}
+.filters{max-width:1080px;margin:20px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{max-width:1080px;margin:20px auto 40px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.card .meta{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .meta b{font-size:14px} .card .meta span{font-size:12px;color:var(--soft);white-space:nowrap}
+.card .dl{display:block;margin:0 12px 12px;text-align:center;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:7px;font-size:13px}
+section{max-width:1080px;margin:0 auto 60px;padding:0 20px} section h2{font-family:"Noto Serif SC",serif}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:10;padding:20px}
+.lightbox.open{display:flex} .lightbox img{max-height:78vh;max-width:92vw;border-radius:8px}
+.lightbox .bar{color:#fff;display:flex;gap:16px;align-items:center} .lightbox a{color:#fff} .lightbox button{background:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--soft);font-size:13px}
+@media(max-width:600px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><h1>山水之间 <span>· AI 壁纸</span></h1><p class="sub">20 张极简东方水墨山水手机壁纸 · AI 生成 · 免费下载 · 点图看大图</p></header>
+<div class="filters" id="filters">
+<button class="on" data-f="all">全部 20</button><button data-f="mountain">山水</button><button data-f="flower">花木</button><button data-f="water">水景</button><button data-f="night">夜色</button>
+</div>
+<div class="grid" id="grid"></div>
+<section><h2>更多 AI 尝试</h2><p class="sub">绘本、头像、商品图测试作，也可下载。</p><div class="grid" id="extras"></div></section>
+<div class="lightbox" id="lb"><img id="lbimg" alt=""><div class="bar"><button id="prev">← 上一张</button><span id="lbtext"></span><a id="lbdl" href="#" download>下载原图</a><button id="next">下一张 →</button><button id="close">关闭</button></div></div>
+<footer>图片由 AI 生成，仅供个人壁纸使用。后续新图会持续更新到本站。</footer>
+<script>
+const W=[
+[1,"晨雾青山孤松","mountain","1152×2048"],[2,"雪后山峦","mountain","1152×2048"],[3,"秋日红枫溪流","flower","1152×2048"],[4,"月夜山湖","night","1120×2240"],[5,"云海日出","mountain","1152×2048"],[6,"春日桃花山谷","flower","1152×2048"],[7,"夏日竹林小径","flower","1008×2128"],[8,"冬日红梅雪枝","flower","1152×2048"],[9,"山涧瀑布","water","1152×2048"],[10,"湖畔芦苇黄昏","water","1152×2048"],[11,"梯田晨光","mountain","1008×2128"],[12,"雨后青山云雾","mountain","1120×2240"],[13,"山寺钟声秋林","mountain","1152×2048"],[14,"江面孤舟渔火","water","1152×2048"],[15,"高山草甸野花","flower","1008×2240"],[16,"松林雾中山道","mountain","1152×2048"],[17,"雪夜小屋灯笼","night","1152×2048"],[18,"春江花月夜","night","1120×2240"],[19,"云端飞鹤","mountain","1008×2128"],[20,"远山归帆落日","water","1152×2048"]];
+const E=[["extra-01-wallpaper.webp","水墨山水试作","1152×2048"],["extra-02-picturebook.webp","儿童绘本 · 熊猫","1920×1280"],["extra-03-avatar.webp","头像 · 橘猫","1600×1600"],["extra-04-product.webp","商品图 · 白瓷茶壶","1920×1280"]];
+const grid=document.getElementById('grid'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbtext=document.getElementById('lbtext'),lbdl=document.getElementById('lbdl');
+let cur=0,shown=W;
+function render(list){grid.innerHTML='';shown=list;list.forEach((w,i)=>{const n=String(w[0]).padStart(2,'0');const d=document.createElement('div');d.className='card';d.innerHTML=`<img loading="lazy" src="images/wp-${n}.webp" alt="${w[1]}"><div class="meta"><b>${n} ${w[1]}</b><span>${w[3]}</span></div><a class="dl" href="images/wp-${n}.webp" download="shanshui-wp-${n}.webp">下载原图</a>`;d.querySelector('img').onclick=()=>openLb(i);d.querySelector('.meta').onclick=()=>openLb(i);grid.appendChild(d);});}
+function openLb(i){cur=i;const w=shown[i],n=String(w[0]).padStart(2,'0');lbimg.src=`images/wp-${n}.webp`;lbtext.textContent=`${i+1}/${shown.length} · ${w[1]} · ${w[3]}`;lbdl.href=`images/wp-${n}.webp`;lbdl.setAttribute('download',`shanshui-wp-${n}.webp`);lb.classList.add('open');}
+function step(d){openLb((cur+d+shown.length)%shown.length);}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('close').onclick=()=>lb.classList.remove('open');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open');};
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;render(f==='all'?W:W.filter(w=>w[2]===f));});
+const ex=document.getElementById('extras');E.forEach(e=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img loading="lazy" src="images/${e[0]}" alt="${e[1]}"><div class="meta"><b>${e[1]}</b><span>${e[2]}</span></div><a class="dl" href="images/${e[0]}" download="${e[0]}">下载原图</a>`;ex.appendChild(d);});
+render(W);
+</script>
+</body>
+</html>
