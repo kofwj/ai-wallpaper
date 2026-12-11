@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""AI 壁纸站一键更新脚本（山水之间 · images.anemy.org）。
+"""AI 壁纸站一键更新脚本（AI 壁纸库 · images.anemy.org）。
 
 用法：
   # 1. 新图入库（第二批 19 张到了之后就用这一条）：
-  #    incoming/ 里放 PNG 原图（文件名任意，按字母顺序对应 metadata.json 的顺序），
-  #    再放一个 metadata.json，内容是数组，每项对应一张图：
+  #    incoming/ 里放 PNG/JPG 原图，或已转好的 WebP（WebP 原样入库，不重复转码），
+  #    文件名任意，按字母顺序对应 metadata.json 的顺序；
+  #    再放一个 metadata.json，有两种写法：
+  #    a) 数组（沿用上一批的系列，不新建系列）：
   #      [{"title": "春雨江南烟柳", "category": "山水", "season": "春",
   #        "caption": "一句诗意文案"}, ...]
+  #    b) 对象（新建一个系列，该批图片都归到它下面；name 已存在时复用该系列）：
+  #      {"series": {"name": "四季", "desc": "春夏秋冬四季水墨，一辑 19 张"},
+  #       "items": [{"title": "春雨江南烟柳", "category": "山水", "season": "春",
+  #                  "caption": "一句诗意文案"}, ...]}
   #    其中 category 只能是 山水/花木/水景/夜色；season 是 春/夏/秋/冬 或 null。
   #    然后在站点根目录（~/workspace/ai-wallpaper-site/）运行：
   python3 tools/add-batch.py incoming/
   #    默认读 incoming/metadata.json；也可以用 --meta 另指一个文件。
   #
-  # 2. 只看不写（先检查编号、标题、目标文件是否对得上）：
+  # 2. 只看不写（先检查编号、标题、系列、目标文件是否对得上）：
   python3 tools/add-batch.py incoming/ --dry-run
   #
   # 3. 只重建详情页和 sitemap（不动图片、不动 wallpapers.json，比如改了文案之后）：
@@ -20,10 +26,11 @@
 
 脚本做的事（按顺序）：
   1. 校验：原图存在、PIL 能读出尺寸、metadata 条数与图片数一致、分类/季节合法、
-     目标编号不与已有文件冲突——任何一项不过就直接退出，什么都不写。
-  2. 每张原图转 WebP（quality=80），按现有最大编号继续排号（wp-21 起），
-     存入 images/phone/。
-  3. 新记录追加进 wallpapers.json（batch = 现有最大 batch + 1）。
+     系列信息合法、目标编号不与已有文件冲突——任何一项不过就直接退出，什么都不写。
+  2. 每张原图转 WebP（quality=80；已是 WebP 的原样入库，不重复转码），
+     按现有最大编号继续排号（wp-21 起），存入 images/phone/。
+  3. 新记录追加进 wallpapers.json（batch = 现有最大 batch + 1，series 指向
+     新建或复用的系列）；新建系列时 id 按 sNN 顺延（如 s02），追加进 series 数组。
   4. 重建全部详情页 pages/wp-NN.html 和 sitemap.xml。
 
 依赖：Python 标准库 + Pillow（PIL）。不要 push、不要部署，只改工作区文件。
@@ -32,6 +39,7 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 from PIL import Image
 
@@ -51,9 +59,9 @@ DETAIL_TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · 山水之间 · AI 壁纸</title>
+<title>{title} · {site_name}</title>
 <meta name="description" content="{caption}">
-<meta property="og:title" content="{title} · 山水之间 · AI 壁纸">
+<meta property="og:title" content="{title} · {site_name}">
 <meta property="og:description" content="{caption}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{base_url}/pages/{id}.html">
@@ -79,10 +87,10 @@ footer{{margin-top:48px;color:var(--soft);font-size:13px}}
 <h1>{title}</h1>
 <p class="cap">{caption}</p>
 <figure><img src="../{file}" alt="{title}" width="{width}" height="{height}"></figure>
-<div class="meta"><span>分类：{category}</span>{season}<span>尺寸：{width}×{height}</span><span>第 {batch} 批</span></div>
-<p><a class="dl" href="../{file}" download="shanshui-{id}.webp">下载原图（{width}×{height}）</a></p>
+<div class="meta"><span>系列：{series_name}</span><span>分类：{category}</span>{season}<span>尺寸：{width}×{height}</span><span>第 {batch} 批</span></div>
+<p><a class="dl" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图（{width}×{height}）</a></p>
 <nav>{prev}{next}</nav>
-<footer>图片由 AI 生成，仅供个人壁纸使用。山水之间 · AI 壁纸</footer>
+<footer>图片由 AI 生成，仅供个人壁纸使用。{site_name}</footer>
 </main>
 </body>
 </html>
@@ -113,8 +121,12 @@ def max_number(wallpapers):
     return max(nums) if nums else 0
 
 
-def render_detail(w, prev_id, next_id, base_url):
-    """生成一张壁纸的详情页 HTML。prev_id/next_id 为相邻编号或 None。"""
+def render_detail(w, prev_id, next_id, base_url, site_name, series_name):
+    """生成一张壁纸的详情页 HTML。prev_id/next_id 为相邻编号或 None。
+
+    site_name 取自 wallpapers.json 的 site.name；series_name 为该图所属
+    系列的名字（查不到时显示为空，不写“未知”）。
+    """
     season = f"<span>季节：{w['season']}</span>" if w.get("season") else ""
     prev = (f'<a href="{prev_id}.html">← 上一张</a>' if prev_id
             else "<span></span>")
@@ -123,7 +135,8 @@ def render_detail(w, prev_id, next_id, base_url):
         title=w["title"], caption=w["caption"], base_url=base_url,
         id=w["id"], file=w["file"], width=w["width"], height=w["height"],
         category=w["category"], season=season, batch=w["batch"],
-        prev=prev, next=next_,
+        prev=prev, next=next_, site_name=site_name,
+        series_name=series_name or "",
     )
 
 
@@ -144,12 +157,15 @@ def rebuild_pages(data, dry_run=False):
     """
     wallpapers = sorted(data["wallpapers"], key=lambda w: w["id"])
     base_url = data.get("site", {}).get("base_url", "https://images.anemy.org")
+    site_name = data.get("site", {}).get("name", "AI 壁纸库")
+    series_map = {s["id"]: s.get("name", "") for s in data.get("series", [])}
     os.makedirs(PAGES_DIR, exist_ok=True)
     pages = []
     for i, w in enumerate(wallpapers):
         prev_id = wallpapers[i - 1]["id"] if i > 0 else None
         next_id = wallpapers[i + 1]["id"] if i + 1 < len(wallpapers) else None
-        html = render_detail(w, prev_id, next_id, base_url)
+        html = render_detail(w, prev_id, next_id, base_url, site_name,
+                             series_map.get(w.get("series"), ""))
         path = os.path.join(PAGES_DIR, f"{w['id']}.html")
         pages.append(path)
         if dry_run:
@@ -167,24 +183,44 @@ def rebuild_pages(data, dry_run=False):
 
 
 def validate_inputs(incoming, meta):
-    """校验入库输入。返回 (图片文件绝对路径列表, metadata 列表)。
+    """校验入库输入。返回 (图片文件绝对路径列表, metadata 列表, 尺寸列表, 系列信息)。
+
+    metadata.json 两种写法都接受：
+      数组：[{"title": ..., "category": ..., ...}, ...] —— 沿用上一批的系列；
+      对象：{"series": {"name": "四季", "desc": "..."}, "items": [...]} —— 新建系列。
+    系列信息返回 None（数组写法）或 {"name": ..., "desc": ...}（对象写法）。
 
     校验失败时打印原因并退出（exit 1），调用方在写任何文件之前做这一步。
     """
     if not os.path.isdir(incoming):
         sys.exit(f"错误：incoming 目录不存在：{incoming}")
-    exts = (".png", ".jpg", ".jpeg")
+    exts = (".png", ".jpg", ".jpeg", ".webp")
     files = sorted(f for f in os.listdir(incoming)
                    if f.lower().endswith(exts))
     if not files:
-        sys.exit(f"错误：{incoming} 里没有 PNG/JPG 图片")
+        sys.exit(f"错误：{incoming} 里没有 PNG/JPG/WebP 图片")
     with open(meta, encoding="utf-8") as f:
         try:
-            entries = json.load(f)
+            raw = json.load(f)
         except json.JSONDecodeError as e:
             sys.exit(f"错误：metadata.json 不是合法 JSON：{e}")
-    if not isinstance(entries, list):
-        sys.exit("错误：metadata.json 顶层必须是数组")
+    series_info = None
+    if isinstance(raw, list):
+        entries = raw
+    elif isinstance(raw, dict):
+        entries = raw.get("items")
+        if not isinstance(entries, list):
+            sys.exit("错误：metadata.json 对象写法必须有 items 数组")
+        if "series" in raw and raw["series"] is not None:
+            s = raw["series"]
+            if not isinstance(s, dict) or not str(s.get("name", "")).strip():
+                sys.exit("错误：metadata.json 的 series 必须含非空 name")
+            if "desc" in s and not isinstance(s["desc"], str):
+                sys.exit("错误：metadata.json 的 series.desc 必须是字符串")
+            series_info = {"name": str(s["name"]).strip(),
+                           "desc": str(s.get("desc") or "")}
+    else:
+        sys.exit("错误：metadata.json 顶层必须是数组或对象")
     if len(entries) != len(files):
         sys.exit(f"错误：图片 {len(files)} 张，metadata {len(entries)} 条，数量对不上")
     for i, e in enumerate(entries):
@@ -206,16 +242,52 @@ def validate_inputs(incoming, meta):
                 sizes.append(im.size)
         except Exception as ex:
             sys.exit(f"错误：图片读不出尺寸（可能是坏文件）：{path}：{ex}")
-    return [os.path.join(incoming, f) for f in files], entries, sizes
+    return [os.path.join(incoming, f) for f in files], entries, sizes, series_info
+
+
+def next_series_id(series):
+    """现有系列的最大 id 顺延，如 s01 -> s02；没有系列时返回 s01。"""
+    nums = []
+    for s in series:
+        try:
+            nums.append(int(str(s.get("id", ""))[1:]))
+        except (IndexError, ValueError):
+            continue
+    return f"s{max(nums) + 1:02d}" if nums else "s01"
+
+
+def resolve_series(data, series_info):
+    """决定本批图片归属的系列 id，返回 (series_id, 新建的系列记录或 None)。
+
+    有 series_info 时：name 已存在则复用该系列，否则新建一条（id 顺延）；
+    无 series_info 时：沿用上一批（最大 batch）的系列；站里没图时返回 (None, None)。
+    """
+    series = data.setdefault("series", [])
+    if series_info is not None:
+        for s in series:
+            if s.get("name") == series_info["name"]:
+                return s["id"], None
+        new_s = {"id": next_series_id(series),
+                 "name": series_info["name"], "desc": series_info["desc"]}
+        return new_s["id"], new_s
+    wallpapers = data.get("wallpapers", [])
+    if not wallpapers:
+        return None, None
+    top_batch = max(w.get("batch") or 0 for w in wallpapers)
+    for w in wallpapers:
+        if w.get("batch") == top_batch:
+            return w.get("series"), None
+    return None, None
 
 
 def add_batch(incoming, meta, dry_run=False):
     """入库一批新图。返回新记录列表。"""
     data = load_data()
     wallpapers = data["wallpapers"]
-    files, entries, sizes = validate_inputs(incoming, meta)
+    files, entries, sizes, series_info = validate_inputs(incoming, meta)
     start = max_number(wallpapers) + 1
     new_batch = max((w.get("batch") or 0) for w in wallpapers) + 1
+    series_id, new_series = resolve_series(data, series_info)
     os.makedirs(PHONE_DIR, exist_ok=True)
 
     plan = []
@@ -228,10 +300,19 @@ def add_batch(incoming, meta, dry_run=False):
         plan.append({
             "id": wid, "title": e["title"], "category": e["category"],
             "season": e.get("season"), "batch": new_batch,
+            "series": series_id,
             "file": f"images/phone/{wid}.webp", "width": w, "height": h,
             "caption": e.get("caption") or "", "src": path, "target": target,
         })
 
+    if new_series is not None:
+        print(f"将新建系列：{new_series['id']}「{new_series['name']}」"
+              f"（{new_series['desc']}）")
+    elif series_id:
+        sname = next((s.get("name", "") for s in data.get("series", [])
+                      if s.get("id") == series_id), series_id)
+        print(f"归属系列：{series_id}「{sname}」" +
+              ("（name 已存在，复用）" if series_info is not None else "（沿用上一批）"))
     print(f"计划入库 {len(plan)} 张，第 {new_batch} 批，编号 wp-{start:02d} 起：")
     for p in plan:
         print(f"  {p['id']} {p['title']}（{p['category']}/{p['season']}）"
@@ -242,12 +323,18 @@ def add_batch(incoming, meta, dry_run=False):
         rebuild_pages(data, dry_run=True)
         return []
 
+    if new_series is not None:
+        data.setdefault("series", []).append(new_series)
     for p in plan:
-        with Image.open(p["src"]) as im:
-            im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
+        if p["src"].lower().endswith(".webp"):
+            # 已是 WebP：原样入库，避免重复转码损失画质。
+            shutil.copyfile(p["src"], p["target"])
+        else:
+            with Image.open(p["src"]) as im:
+                im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
         wallpapers.append({k: p[k] for k in
                            ("id", "title", "category", "season", "batch",
-                            "file", "width", "height", "caption")})
+                            "series", "file", "width", "height", "caption")})
     wallpapers.sort(key=lambda w: w["id"])
     save_data(data)
     rebuild_pages(data)

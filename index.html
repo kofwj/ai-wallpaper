@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>山水之间 · AI 壁纸</title>
-<meta name="description" content="极简东方水墨山水手机壁纸，免费下载。AI 生成，竖构图，无文字。">
+<title>AI 壁纸库</title>
+<meta name="description" content="持续更新的 AI 壁纸库：极简东方水墨山水等系列，免费下载。AI 生成，竖构图，无文字。">
 <style>
 :root{--paper:#f4efe4;--card:#faf7ef;--ink:#23272b;--soft:#565d63;--line:#d9d0ba;--seal:#b3372c;--accent:#33526b}
 *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif}
@@ -29,10 +29,11 @@ footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--soft);font
 </style>
 </head>
 <body>
-<header><h1>山水之间 <span>· AI 壁纸</span></h1><p class="sub" id="sub">极简东方水墨山水手机壁纸 · AI 生成 · 免费下载 · 点图看大图</p></header>
+<header><h1><span id="sitename">AI 壁纸库</span> <span>· 每周上新</span></h1><p class="sub" id="sub">持续更新的 AI 壁纸 · 每周上新 · AI 生成 · 免费下载 · 点图看大图</p></header>
 <div class="filters" id="filters">
 <button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button>
 </div>
+<div class="filters" id="series-filters"></div>
 <div class="grid" id="grid"></div>
 <section><h2>更多 AI 尝试</h2><p class="sub">绘本、头像、商品图测试作，也可下载。</p><div class="grid" id="extras"></div></section>
 <div class="lightbox" id="lb"><img id="lbimg" alt=""><div class="bar"><button id="prev">← 上一张</button><span id="lbtext"></span><a id="lbdl" href="#" download>下载原图</a><a id="lbdetail" href="#">查看详情</a><button id="next">下一张 →</button><button id="close">关闭</button></div></div>
@@ -45,7 +46,13 @@ const grid = document.getElementById('grid'),
       lbtext = document.getElementById('lbtext'),
       lbdl = document.getElementById('lbdl'),
       lbdetail = document.getElementById('lbdetail');
-let W = [], cur = 0, shown = [];
+let W = [], S = [], cur = 0, shown = [];
+let catF = 'all', serF = 'all';
+
+function applyFilters() {
+  render(W.filter(w => (catF === 'all' || w.category === catF)
+                     && (serF === 'all' || w.series === serF)));
+}
 
 function render(list) {
   grid.innerHTML = '';
@@ -53,7 +60,7 @@ function render(list) {
   list.forEach((w, i) => {
     const d = document.createElement('div');
     d.className = 'card';
-    d.innerHTML = `<img loading="lazy" src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div><a class="dl" href="${w.file}" download="shanshui-${w.id}.webp">下载原图</a>`;
+    d.innerHTML = `<img loading="lazy" src="${w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div><a class="dl" href="${w.file}" download="ai-wallpaper-${w.id}.webp">下载原图</a>`;
     d.querySelector('img').onclick = () => openLb(i);
     grid.appendChild(d);
   });
@@ -66,7 +73,7 @@ function openLb(i) {
   lbimg.alt = w.title;
   lbtext.textContent = `${i + 1}/${shown.length} · ${w.title} · ${w.width}×${w.height}`;
   lbdl.href = w.file;
-  lbdl.setAttribute('download', `shanshui-${w.id}.webp`);
+  lbdl.setAttribute('download', `ai-wallpaper-${w.id}.webp`);
   lbdetail.href = `pages/${w.id}.html`;
   lb.classList.add('open');
 }
@@ -85,17 +92,44 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
-  const f = b.dataset.f;
-  render(f === 'all' ? W : W.filter(w => w.category === f));
+  catF = b.dataset.f;
+  applyFilters();
 });
+
+// 系列筛选按钮由 wallpapers.json 的 series 数组生成（全部系列 + 每个系列名）。
+function buildSeriesFilters() {
+  const box = document.getElementById('series-filters');
+  box.innerHTML = '';
+  const mk = (id, label) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.dataset.f = id;
+    if (id === 'all') b.classList.add('on');
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      serF = id;
+      applyFilters();
+    };
+    box.appendChild(b);
+  };
+  mk('all', `全部系列 ${S.length}`);
+  S.forEach(s => mk(s.id, s.name));
+}
 
 fetch('wallpapers.json')
   .then(r => { if (!r.ok) throw new Error('wallpapers.json ' + r.status); return r.json(); })
   .then(data => {
     W = data.wallpapers || [];
+    S = data.series || [];
+    if (data.site && data.site.name) {
+      document.getElementById('sitename').textContent = data.site.name;
+      document.title = data.site.name;
+    }
     document.getElementById('sub').textContent =
-      `${W.length} 张极简东方水墨山水手机壁纸 · AI 生成 · 免费下载 · 点图看大图`;
+      `${W.length} 张壁纸 · ${S.length} 个系列 · 持续更新 · 每周上新 · AI 生成 · 免费下载 · 点图看大图`;
     document.querySelector('#filters button[data-f="all"]').textContent = `全部 ${W.length}`;
+    buildSeriesFilters();
     render(W);
     const ex = document.getElementById('extras');
     (data.extras || []).forEach(e => {
