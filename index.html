@@ -205,7 +205,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
-<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button>
+<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button><button data-f="星座">星座</button>
       </div>
     </div>
     <div class="filter-group"><span class="filter-label">系列</span>
@@ -587,7 +587,14 @@ function buildBanner() {
   if (!latestSeries) return;
   const items = W.filter(w => w.series === latestSeries.id);
   const cover = items.reduce((a, b) => (b.date > a.date || (b.date === a.date && b.id > a.id)) ? b : a);
-  document.getElementById('banner-img').src = cover.small_file || cover.file;
+  const bannerImg = document.getElementById('banner-img');
+  bannerImg.src = cover.small_file || cover.file;
+  // 横幅封面按真实比例显示：横版宽幅、方形正方、竖版手机形，不裁切主体
+  const bw = cover.width > cover.height ? 420 : cover.width === cover.height ? 260 : 150;
+  bannerImg.style.width = bw + 'px';
+  bannerImg.style.maxWidth = '100%';
+  bannerImg.style.aspectRatio = cover.width + '/' + cover.height;
+  bannerImg.parentElement.parentElement.style.flex = '0 0 auto';
   document.getElementById('banner-img').alt = cover.title;
   document.getElementById('banner-link').href = `pages/${cover.id}.html`;
   const titleEl = document.getElementById('banner-title');
@@ -705,7 +712,7 @@ function init(data) {
     const pTag = params.get('tag');
     if (pTag) tagF = pTag;
     const pCat = params.get('category');
-    if (pCat && ['山水', '花木', '水景', '夜色', '生肖'].includes(pCat)) {
+    if (pCat && ['山水', '花木', '水景', '夜色', '生肖', '星座'].includes(pCat)) {
       catF = pCat;
       document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pCat));
     }

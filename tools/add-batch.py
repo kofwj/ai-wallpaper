@@ -130,7 +130,7 @@ PAGES_DIR = os.path.join(SITE_ROOT, "pages")
 SITEMAP_PATH = os.path.join(SITE_ROOT, "sitemap.xml")
 FEED_PATH = os.path.join(SITE_ROOT, "feed.xml")
 
-CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖")
+CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖", "星座")
 SEASONS = ("春", "夏", "秋", "冬", None)
 WEBP_QUALITY = 80
 SMALL_WIDTH = 1080  # 方向 4：手机省流量版统一 1080 宽，按原图比例算高
