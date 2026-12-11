@@ -4269,7 +4269,7 @@
    "small_file": "images/square/small/orange-cat-dried-fish.webp",
    "small_width": 1080,
    "small_height": 1080,
-   "small_file_size_kb": 74
+   "small_file_size_kb": 86
   },
   {
    "id": "wp-149",
@@ -4361,7 +4361,7 @@
    "batch": 9,
    "series": "s09",
    "date": "2026-12-11",
-   "file": "images/square/orange-cat-smiling.webp",
+   "file": "images/square/orange-cat-laughing-blossom.webp",
    "width": 1600,
    "height": 1600,
    "caption": "橘猫表情头像，1600×1600。",
@@ -4372,13 +4372,13 @@
    "kind": "square",
    "model": "Stable Diffusion XL + Real-ESRGAN",
    "gen": "SDXL 1024×1024（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1600×1600",
-   "seed": 9008,
+   "seed": 9104,
    "story": "橘猫眯着眼笑，坐在野花丛里。\n\n阳光暖暖的，风也轻轻的。\n\n开心的人，眼睛会弯。",
-   "file_size_kb": 252,
-   "small_file": "images/square/small/orange-cat-smiling.webp",
+   "file_size_kb": 241,
+   "small_file": "images/square/small/orange-cat-laughing-blossom.webp",
    "small_width": 1080,
    "small_height": 1080,
-   "small_file_size_kb": 85
+   "small_file_size_kb": 108
   },
   {
    "id": "wp-153",
@@ -4471,7 +4471,7 @@
    "batch": 9,
    "series": "s09",
    "date": "2026-12-11",
-   "file": "images/square/orange-cat-sleeping.webp",
+   "file": "images/square/orange-cat-sleeping-ball.webp",
    "width": 1600,
    "height": 1600,
    "caption": "橘猫表情头像，1600×1600。",
@@ -4483,13 +4483,13 @@
    "kind": "square",
    "model": "Stable Diffusion XL + Real-ESRGAN",
    "gen": "SDXL 1024×1024（30步，guidance 7.0）→ Real-ESRGAN ×4 超分至 1600×1600",
-   "seed": 9012,
+   "seed": 9112,
    "story": "橘猫睡成一团，尾巴盖住鼻子。\n\n月光洒在它身上。\n\n安心的人，睡得圆满。",
-   "file_size_kb": 250,
-   "small_file": "images/square/small/orange-cat-sleeping.webp",
+   "file_size_kb": 272,
+   "small_file": "images/square/small/orange-cat-sleeping-ball.webp",
    "small_width": 1080,
    "small_height": 1080,
-   "small_file_size_kb": 80
+   "small_file_size_kb": 119
   }
  ],
  "extras": [
