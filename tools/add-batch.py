@@ -21,7 +21,8 @@
   # 2. 只看不写（先检查编号、标题、系列、目标文件是否对得上）：
   python3 tools/add-batch.py incoming/ --dry-run
   #
-  # 3. 只重建详情页和 sitemap（不动图片、不动 wallpapers.json，比如改了文案之后）：
+  # 3. 只重建详情页和 sitemap（不动图片；老记录缺 date 时会补 2026-12-11
+  #    并写回 wallpapers.json，比如改了文案之后）：
   python3 tools/add-batch.py --rebuild
 
 脚本做的事（按顺序）：
@@ -30,8 +31,19 @@
   2. 每张原图转 WebP（quality=80；已是 WebP 的原样入库，不重复转码），
      按现有最大编号继续排号（wp-21 起），存入 images/phone/。
   3. 新记录追加进 wallpapers.json（batch = 现有最大 batch + 1，series 指向
-     新建或复用的系列）；新建系列时 id 按 sNN 顺延（如 s02），追加进 series 数组。
+     新建或复用的系列；date 取当天日期，Asia/Shanghai 时区）；新建系列时 id
+     按 sNN 顺延（如 s02），追加进 series 数组。
   4. 重建全部详情页 pages/wp-NN.html 和 sitemap.xml。
+
+SEO 产出（2026-12-11 补）：
+  - robots.txt 在站根目录，手动维护，不归脚本管（含 Sitemap 指向）。
+  - 首页 index.html 的 <head> 含 canonical + OG + Twitter 卡片（手动维护）。
+  - 详情页含 canonical + JSON-LD（ImageObject：标题/文案/图片 URL/尺寸/
+    作者/发布日期），由 DETAIL_TEMPLATE 生成。
+  - sitemap.xml 每个 URL 带 <lastmod>（首页取最新一条记录的 date），每个
+    详情页带 <image:image> 图片条目（loc + title）。
+  - wallpapers.json 每条记录有 "date"（YYYY-MM-DD）：老记录缺 date 时
+    --rebuild 会补 2026-12-11 再写回 JSON。
 
 依赖：Python 标准库 + Pillow（PIL）。不要 push、不要部署，只改工作区文件。
 """
@@ -41,7 +53,17 @@ import json
 import os
 import shutil
 import sys
+from datetime import datetime
+from xml.sax.saxutils import escape as xml_escape
 from PIL import Image
+
+try:
+    from zoneinfo import ZoneInfo
+    _TZ = ZoneInfo("Asia/Shanghai")
+except Exception:
+    _TZ = None
+
+LEGACY_DATE = "2026-12-11"  # 两批图都是这天上线的，老记录缺 date 时补这个值
 
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSON_PATH = os.path.join(SITE_ROOT, "wallpapers.json")
@@ -61,11 +83,17 @@ DETAIL_TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {site_name}</title>
 <meta name="description" content="{caption}">
+<link rel="canonical" href="{base_url}/pages/{id}.html">
 <meta property="og:title" content="{title} · {site_name}">
 <meta property="og:description" content="{caption}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{base_url}/pages/{id}.html">
 <meta property="og:image" content="{base_url}/{file}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} · {site_name}">
+<meta name="twitter:description" content="{caption}">
+<meta name="twitter:image" content="{base_url}/{file}">
+<script type="application/ld+json">{json_ld}</script>
 <style>
 :root{{--paper:#f4efe4;--card:#faf7ef;--ink:#23272b;--soft:#565d63;--line:#d9d0ba;--seal:#b3372c;--accent:#33526b}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif}}
@@ -110,6 +138,22 @@ def save_data(data):
         f.write("\n")
 
 
+def today_str():
+    """当天日期 YYYY-MM-DD（Asia/Shanghai 时区；时区数据不可用时退回本地日期）。"""
+    now = datetime.now(_TZ) if _TZ is not None else datetime.now()
+    return now.date().isoformat()
+
+
+def backfill_dates(data, default=LEGACY_DATE):
+    """给缺 date 的老记录补 date。返回补了的条数。"""
+    n = 0
+    for w in data.get("wallpapers", []):
+        if not w.get("date"):
+            w["date"] = default
+            n += 1
+    return n
+
+
 def max_number(wallpapers):
     """现有壁纸的最大编号，如 wp-20 -> 20；没有记录时返回 0。"""
     nums = []
@@ -125,29 +169,62 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name):
     """生成一张壁纸的详情页 HTML。prev_id/next_id 为相邻编号或 None。
 
     site_name 取自 wallpapers.json 的 site.name；series_name 为该图所属
-    系列的名字（查不到时显示为空，不写“未知”）。
+    系列的名字（查不到时显示为空，不写“未知”）。JSON-LD 用 json.dumps
+    生成，避免文案里的引号/反斜杠破坏结构化数据。
     """
     season = f"<span>季节：{w['season']}</span>" if w.get("season") else ""
     prev = (f'<a href="{prev_id}.html">← 上一张</a>' if prev_id
             else "<span></span>")
     next_ = (f'<a href="{next_id}.html">下一张 →</a>' if next_id else "")
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "name": w["title"],
+        "description": w.get("caption") or "",
+        "contentUrl": f"{base_url}/{w['file']}",
+        "thumbnailUrl": f"{base_url}/{w['file']}",
+        "width": w["width"],
+        "height": w["height"],
+        "author": {"@type": "Organization", "name": site_name},
+    }
+    if w.get("date"):
+        ld["datePublished"] = w["date"]
+    json_ld = json.dumps(ld, ensure_ascii=False)
     return DETAIL_TEMPLATE.format(
         title=w["title"], caption=w["caption"], base_url=base_url,
         id=w["id"], file=w["file"], width=w["width"], height=w["height"],
         category=w["category"], season=season, batch=w["batch"],
         prev=prev, next=next_, site_name=site_name,
-        series_name=series_name or "",
+        series_name=series_name or "", json_ld=json_ld,
     )
 
 
 def build_sitemap(wallpapers, base_url):
-    """生成 sitemap.xml：首页 + 每个详情页。"""
-    urls = [base_url + "/"]
-    urls += [f"{base_url}/pages/{w['id']}.html" for w in wallpapers]
-    body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + body + "\n</urlset>\n")
+    """生成 sitemap.xml：首页 + 每个详情页，带 lastmod 和图片条目。
+
+    首页的 lastmod 取最新一条记录的 date；详情页的 lastmod 取该记录的
+    date；每张详情页带一个 <image:image>（图片完整 URL + 标题）。
+    """
+    latest = max((w.get("date") or "" for w in wallpapers), default="")
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ]
+    home = f"  <url><loc>{base_url}/</loc>"
+    if latest:
+        home += f"<lastmod>{latest}</lastmod>"
+    lines.append(home + "</url>")
+    for w in wallpapers:
+        entry = f"  <url><loc>{base_url}/pages/{w['id']}.html</loc>"
+        if w.get("date"):
+            entry += f"<lastmod>{w['date']}</lastmod>"
+        entry += (f"<image:image><image:loc>{base_url}/{w['file']}</image:loc>"
+                  f"<image:title>{xml_escape(w['title'])}</image:title>"
+                  f"</image:image></url>")
+        lines.append(entry)
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
 
 
 def rebuild_pages(data, dry_run=False):
@@ -284,11 +361,13 @@ def add_batch(incoming, meta, dry_run=False):
     """入库一批新图。返回新记录列表。"""
     data = load_data()
     wallpapers = data["wallpapers"]
+    backfill_dates(data)  # 老记录缺 date 的先补上，随本次 save_data 一起写回
     files, entries, sizes, series_info = validate_inputs(incoming, meta)
     start = max_number(wallpapers) + 1
     new_batch = max((w.get("batch") or 0) for w in wallpapers) + 1
     series_id, new_series = resolve_series(data, series_info)
     os.makedirs(PHONE_DIR, exist_ok=True)
+    today = today_str()
 
     plan = []
     for k, (path, e, (w, h)) in enumerate(zip(files, entries, sizes)):
@@ -300,7 +379,7 @@ def add_batch(incoming, meta, dry_run=False):
         plan.append({
             "id": wid, "title": e["title"], "category": e["category"],
             "season": e.get("season"), "batch": new_batch,
-            "series": series_id,
+            "series": series_id, "date": today,
             "file": f"images/phone/{wid}.webp", "width": w, "height": h,
             "caption": e.get("caption") or "", "src": path, "target": target,
         })
@@ -334,7 +413,8 @@ def add_batch(incoming, meta, dry_run=False):
                 im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
         wallpapers.append({k: p[k] for k in
                            ("id", "title", "category", "season", "batch",
-                            "series", "file", "width", "height", "caption")})
+                            "series", "date", "file", "width", "height",
+                            "caption")})
     wallpapers.sort(key=lambda w: w["id"])
     save_data(data)
     rebuild_pages(data)
@@ -359,6 +439,10 @@ def main():
 
     if args.rebuild:
         data = load_data()
+        filled = backfill_dates(data)
+        if filled and not args.dry_run:
+            save_data(data)
+            print(f"已给 {filled} 条老记录补 date={LEGACY_DATE} 并写回 wallpapers.json。")
         pages, sm = rebuild_pages(data, dry_run=args.dry_run)
         print(f"详情页 {len(pages)} 个 + sitemap 已{'（dry-run，未写盘）' if args.dry_run else ''}生成。")
         return
