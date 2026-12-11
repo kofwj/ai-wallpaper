@@ -200,6 +200,9 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     <div class="filter-group"><span class="filter-label">设备</span>
       <div class="filters" id="kind-filters"></div>
     </div>
+    <div class="filter-group"><span class="filter-label">分辨率</span>
+      <div class="filters" id="res-filters"></div>
+    </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
 <button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button>
@@ -215,7 +218,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
     <div class="filter-group"><span class="filter-label">排序</span>
       <div class="filters" id="sort-filters">
-<button class="on" data-f="new">最新</button><button data-f="old">最早</button><button data-f="res">分辨率</button><button data-f="random">随机</button>
+<button class="on" data-f="new">最新</button><button data-f="old">最早</button><button data-f="random">随机</button>
       </div>
     </div>
     <div class="filter-group"><span class="filter-label">收藏</span>
@@ -255,7 +258,9 @@ const grid = document.getElementById('grid'),
       lbdetail = document.getElementById('lbdetail');
 let W = [], S = [], cur = 0, shown = [], visibleCount = 24;
 const PAGE_SIZE = 24;
-let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '', sortF = 'new';
+let catF = 'all', serF = 'all', kindF = 'all', resF = 'all', tagF = null, q = '', sortF = 'new';
+const RES_LABELS = { '4k': '4K 级', '2k': '2K 级', 'hd': '高清' };
+function resOf(w) { const mp = w.width * w.height / 1e6; return mp >= 8 ? '4k' : mp >= 4 ? '2k' : 'hd'; }
 const KIND_LABELS = { phone: '手机', desktop: '桌面', tablet: '平板', ultrawide: '超宽屏', square: '方形' };
 const kindOf = w => w.kind || 'phone';
 const HOT_TAGS = ['山水', '红枫', '夜色'];
@@ -291,6 +296,7 @@ function updateFavUI() {
 function applyFilters() {
   const needle = q.trim();
   const list = W.filter(w => (kindF === 'all' || kindOf(w) === kindF)
+    && (resF === 'all' || resOf(w) === resF)
     && (catF === 'all' || w.category === catF)
     && (serF === 'all' || w.series === serF)
     && (!tagF || tagList(w).includes(tagF))
@@ -303,8 +309,6 @@ function applyFilters() {
     list.sort((a, b) => sIdx(b.series) - sIdx(a.series) || num(a) - num(b));
   } else if (sortF === 'old') {
     list.sort((a, b) => num(a) - num(b));
-  } else if (sortF === 'res') {
-    list.sort((a, b) => b.width * b.height - a.width * a.height || num(b) - num(a));
   } else {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -333,6 +337,7 @@ function syncUrl() {
   if (catF !== 'all') p.set('category', catF);
   if (serF !== 'all') p.set('series', serF);
   if (kindF !== 'all') p.set('kind', kindF);
+  if (resF !== 'all') p.set('res', resF);
   if (sortF !== 'new') p.set('sort', sortF);
   const qs = p.toString();
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
@@ -357,12 +362,13 @@ function clearTagAndSearch() {
 function openWallpaper(w) {
   let i = shown.indexOf(w);
   if (i < 0) {
-    catF = 'all'; serF = 'all'; kindF = 'all'; tagF = null; q = '';
+    catF = 'all'; serF = 'all'; kindF = 'all'; resF = 'all'; tagF = null; q = '';
     const box = document.getElementById('q');
     if (box) box.value = '';
     document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
     document.querySelectorAll('#series-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
     document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+    document.querySelectorAll('#res-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
     syncUrl();
     applyFilters();
     i = shown.indexOf(w);
@@ -531,6 +537,31 @@ function buildKindFilters() {
   order.forEach(k => mk(k, KIND_LABELS[k] || k));
 }
 
+// 分辨率筛选：按总像素分档，按钮由数据生成（空档不显示）。
+function buildResFilters() {
+  const box = document.getElementById('res-filters');
+  box.innerHTML = '';
+  const mk = (id, label) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.dataset.f = id;
+    if (id === resF) b.classList.add('on');
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      resF = id;
+      syncUrl();
+      applyFilters();
+    };
+    box.appendChild(b);
+  };
+  mk('all', '全部');
+  Object.keys(RES_LABELS).forEach(r => {
+    const n = W.filter(w => resOf(w) === r).length;
+    if (n) mk(r, `${RES_LABELS[r]} ${n}`);
+  });
+}
+
 document.querySelectorAll('#sort-filters button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#sort-filters button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
@@ -645,6 +676,7 @@ function init(data) {
         b.style.display = 'none';
     });
     buildKindFilters();
+    buildResFilters();
     buildSeriesFilters();
     buildBanner();
     buildSeriesCards();
@@ -682,8 +714,13 @@ function init(data) {
       kindF = pKind;
       document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pKind));
     }
+    const pRes = params.get('res');
+    if (pRes && W.some(w => resOf(w) === pRes)) {
+      resF = pRes;
+      document.querySelectorAll('#res-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pRes));
+    }
     const pSort = params.get('sort');
-    if (pSort && ['old', 'res', 'random'].includes(pSort)) {
+    if (pSort && ['old', 'random'].includes(pSort)) {
       sortF = pSort;
       document.querySelectorAll('#sort-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pSort));
     }
