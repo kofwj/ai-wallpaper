@@ -106,6 +106,7 @@ SEO 产出（2026-12-11 补）：
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -130,7 +131,7 @@ PAGES_DIR = os.path.join(SITE_ROOT, "pages")
 SITEMAP_PATH = os.path.join(SITE_ROOT, "sitemap.xml")
 FEED_PATH = os.path.join(SITE_ROOT, "feed.xml")
 
-CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖", "星座")
+CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖", "星座", "萌宠")
 SEASONS = ("春", "夏", "秋", "冬", None)
 WEBP_QUALITY = 80
 SMALL_WIDTH = 1080  # 方向 4：手机省流量版统一 1080 宽，按原图比例算高
@@ -180,9 +181,9 @@ DETAIL_TEMPLATE = """<!doctype html>
 <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="../feed.xml">
 <script type="application/ld+json">{json_ld}</script>
 <script type="application/ld+json">{json_ld_breadcrumb}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* 与首页同一套设计语言：宣纸底 + 墨色字 + 朱红印章点缀。 */
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
@@ -491,6 +492,9 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         "width": w["width"],
         "height": w["height"],
         "author": {"@type": "Organization", "name": site_name},
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "acquireLicensePage": f"{base_url}/pages/about.html",
+        "creditText": site_name,
     }
     if w.get("date"):
         ld["datePublished"] = w["date"]
@@ -584,9 +588,9 @@ SERIES_TEMPLATE = """<!doctype html>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="../feed.xml">
 <script type="application/ld+json">{json_ld}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
@@ -740,9 +744,9 @@ ABOUT_TEMPLATE = """<!doctype html>
 <meta name="theme-color" content="#b3372c">
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{json_ld}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
@@ -905,9 +909,9 @@ CHANGELOG_TEMPLATE = """<!doctype html>
 <meta name="theme-color" content="#b3372c">
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{json_ld}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
@@ -1285,8 +1289,13 @@ def add_batch(incoming, meta, dry_run=False):
         n = start + k
         wid = f"wp-{n:02d}"
         kind = e.get("kind") or "phone"
+        # 文件名带关键词（图片搜索看文件名）：metadata 给 slug 就用 slug，否则编号
+        slug = e.get("slug")
+        if slug and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            sys.exit(f"错误：slug 只能小写字母/数字/连字符：{slug}")
+        base = slug or wid
         target_dir = os.path.join(SITE_ROOT, "images", kind)
-        target = os.path.join(target_dir, f"{wid}.webp")
+        target = os.path.join(target_dir, f"{base}.webp")
         if os.path.exists(target):
             sys.exit(f"错误：目标文件已存在，不会覆盖：{target}")
         plan.append({
@@ -1294,7 +1303,7 @@ def add_batch(incoming, meta, dry_run=False):
             "season": e.get("season"), "batch": new_batch,
             "series": series_id, "date": today,
             "kind": kind if kind != "phone" else None,
-            "file": f"images/{kind}/{wid}.webp",
+            "file": f"images/{kind}/{base}.webp", "base": base,
             "width": w, "height": h,
             "caption": e.get("caption") or "", "src": path, "target": target,
             "tags": (e.get("tags") or
@@ -1333,7 +1342,7 @@ def add_batch(incoming, meta, dry_run=False):
         else:
             with Image.open(p["src"]) as im:
                 im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
-        small_file, sw, sh, skb = make_small(p["target"], p["id"], p.get("kind"))
+        small_file, sw, sh, skb = make_small(p["target"], p["base"], p.get("kind"))
         rec = {k: p[k] for k in
                ("id", "title", "category", "season", "batch",
                 "series", "date", "file", "width", "height",

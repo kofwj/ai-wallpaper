@@ -20,9 +20,9 @@
 <meta name="theme-color" content="#b3372c">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="AI 壁纸库" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <!--BANNER_PRELOAD_START--><link rel="preload" as="image" href="images/square/small/wp-144.webp" fetchpriority="high"><!--BANNER_PRELOAD_END-->
 <style>
 /* 设计语言：宣纸底 + 墨色字 + 朱红印章点缀。衬线标题 Noto Serif SC，正文 Noto Sans SC。 */
@@ -205,7 +205,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
-<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button><button data-f="星座">星座</button>
+<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button><button data-f="星座">星座</button><button data-f="萌宠">萌宠</button>
       </div>
     </div>
     <div class="filter-group"><span class="filter-label">系列</span>
@@ -712,7 +712,7 @@ function init(data) {
     const pTag = params.get('tag');
     if (pTag) tagF = pTag;
     const pCat = params.get('category');
-    if (pCat && ['山水', '花木', '水景', '夜色', '生肖', '星座'].includes(pCat)) {
+    if (pCat && ['山水', '花木', '水景', '夜色', '生肖', '星座', '萌宠'].includes(pCat)) {
       catF = pCat;
       document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pCat));
     }

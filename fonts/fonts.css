@@ -1,0 +1,6 @@
+/* 自托管字体子集（思源黑体/宋体，仅站内用字；新辑入库后跑 tools/subset-fonts.py 补字） */
+@font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("/fonts/noto-serif-sc-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("/fonts/noto-serif-sc-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
