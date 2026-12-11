@@ -194,9 +194,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
   </div>
   <div class="toolbar">
     <div class="filter-group"><span class="filter-label">设备</span>
-      <div class="filters" id="kind-filters">
-<button class="on" data-f="all">全部</button><button data-f="phone">手机</button><button data-f="desktop">桌面</button>
-      </div>
+      <div class="filters" id="kind-filters"></div>
     </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
@@ -213,7 +211,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
     <div class="filter-group"><span class="filter-label">排序</span>
       <div class="filters" id="sort-filters">
-<button class="on" data-f="new">最新</button><button data-f="old">最早</button><button data-f="random">随机</button>
+<button class="on" data-f="new">最新</button><button data-f="old">最早</button><button data-f="res">分辨率</button><button data-f="random">随机</button>
       </div>
     </div>
     <div class="filter-group"><span class="filter-label">收藏</span>
@@ -252,6 +250,8 @@ const grid = document.getElementById('grid'),
 let W = [], S = [], cur = 0, shown = [], visibleCount = 24;
 const PAGE_SIZE = 24;
 let catF = 'all', serF = 'all', kindF = 'all', tagF = null, q = '', sortF = 'new';
+const KIND_LABELS = { phone: '手机', desktop: '桌面', tablet: '平板', ultrawide: '超宽屏', square: '方形' };
+const kindOf = w => w.kind || 'phone';
 const HOT_TAGS = ['山水', '红枫', '夜色'];
 const tagList = w => w.tags || [];
 
@@ -284,8 +284,7 @@ function updateFavUI() {
 
 function applyFilters() {
   const needle = q.trim();
-  const list = W.filter(w => (kindF === 'all'
-      || (kindF === 'desktop' ? w.kind === 'desktop' : w.kind !== 'desktop'))
+  const list = W.filter(w => (kindF === 'all' || kindOf(w) === kindF)
     && (catF === 'all' || w.category === catF)
     && (serF === 'all' || w.series === serF)
     && (!tagF || tagList(w).includes(tagF))
@@ -298,6 +297,8 @@ function applyFilters() {
     list.sort((a, b) => sIdx(b.series) - sIdx(a.series) || num(a) - num(b));
   } else if (sortF === 'old') {
     list.sort((a, b) => num(a) - num(b));
+  } else if (sortF === 'res') {
+    list.sort((a, b) => b.width * b.height - a.width * a.height || num(b) - num(a));
   } else {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -426,7 +427,7 @@ function drawCards() {
     const d = document.createElement('div');
     d.className = 'card';
     const eager = i < 4;
-    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img${w.kind === 'desktop' ? ' class="desktop"' : ''} ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.small_file || w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
+    d.innerHTML = `<button class="fav-btn${isFav(w.id) ? ' on' : ''}" type="button" aria-label="收藏" data-id="${w.id}">${isFav(w.id) ? '★' : '☆'}</button><img style="aspect-ratio:${w.width}/${w.height}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} src="${w.small_file || w.file}" alt="${w.title}"><div class="meta"><b><a href="pages/${w.id}.html">${w.id.replace('wp-', '')} ${w.title}</a></b><span>${w.width}×${w.height}</span></div>`;
     d.onclick = () => openLb(i);
     d.querySelector('.fav-btn').onclick = e => {
       e.stopPropagation();
@@ -465,7 +466,7 @@ function openLb(i) {
   lbtext.textContent = `${i + 1}/${shown.length} · ${w.title} · ${w.width}×${w.height}`;
   lbdl.href = w.file;
   lbdl.setAttribute('download', `ai-wallpaper-${w.id}.webp`);
-  lbdl.textContent = `下载原图（${w.width}×${w.height} ${w.kind === 'desktop' ? '桌面壁纸' : '手机壁纸'}）`;
+  lbdl.textContent = `下载原图（${w.width}×${w.height} ${KIND_LABELS[kindOf(w)] || kindOf(w)}壁纸）`;
   const lbs = document.getElementById('lbsmall');
   if (w.small_file) {
     lbs.style.display = '';
@@ -498,13 +499,30 @@ document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
   applyFilters();
 });
 
-document.querySelectorAll('#kind-filters button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#kind-filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  kindF = b.dataset.f;
-  syncUrl();
-  applyFilters();
-});
+// 设备筛选按钮由数据里实际存在的 kind 生成，新设备类型自动出现。
+function buildKindFilters() {
+  const box = document.getElementById('kind-filters');
+  box.innerHTML = '';
+  const present = [...new Set(W.map(kindOf))];
+  const order = Object.keys(KIND_LABELS).filter(k => present.includes(k))
+    .concat(present.filter(k => !(k in KIND_LABELS)));
+  const mk = (id, label) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.dataset.f = id;
+    if (id === kindF) b.classList.add('on');
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      kindF = id;
+      syncUrl();
+      applyFilters();
+    };
+    box.appendChild(b);
+  };
+  mk('all', '全部');
+  order.forEach(k => mk(k, KIND_LABELS[k] || k));
+}
 
 document.querySelectorAll('#sort-filters button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#sort-filters button').forEach(x => x.classList.remove('on'));
@@ -545,8 +563,7 @@ function buildBanner() {
   const view = document.getElementById('banner-view');
   view.textContent = `查看${latestSeries.name}系列`;
   view.href = `?series=${latestSeries.id}`;
-  banner.classList.toggle('desktop',
-    latestSeries.kind === 'desktop' || cover.kind === 'desktop');
+  banner.classList.toggle('desktop', cover.width > cover.height);
   banner.classList.add('show');
 }
 
@@ -562,7 +579,7 @@ function buildSeriesCards() {
     const a = document.createElement('a');
     a.className = 'series-card';
     a.href = `pages/series-${s.id}.html`;
-    a.innerHTML = `<img${(s.kind === 'desktop' || cover.kind === 'desktop') ? ' class="desktop"' : ''} src="${cover.file}" alt="${s.name}系列封面：${cover.title}" loading="lazy">` +
+    a.innerHTML = `<img style="width:${cover.width >= cover.height ? 132 : 74}px;aspect-ratio:${cover.width}/${cover.height}" src="${cover.file}" alt="${s.name}系列封面：${cover.title}" loading="lazy">` +
       `<span><b>${s.name}</b><span>${items.length} 张 · 最近更新 ${latest}</span>` +
       `<span>${s.desc || ''}</span></span>`;
     box.appendChild(a);
@@ -603,6 +620,7 @@ fetch('wallpapers.json')
     document.getElementById('sub').textContent =
       `${W.length} 张壁纸 · ${S.length} 个系列 · 持续更新 · 每周上新 · AI 生成 · 免费下载 · 点图看大图`;
     document.querySelector('#filters button[data-f="all"]').textContent = `全部 ${W.length}`;
+    buildKindFilters();
     buildSeriesFilters();
     buildBanner();
     buildSeriesCards();
@@ -636,12 +654,12 @@ fetch('wallpapers.json')
       document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pCat));
     }
     const pKind = params.get('kind');
-    if (pKind && ['phone', 'desktop'].includes(pKind)) {
+    if (pKind && W.some(w => kindOf(w) === pKind)) {
       kindF = pKind;
       document.querySelectorAll('#kind-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pKind));
     }
     const pSort = params.get('sort');
-    if (pSort && ['old', 'random'].includes(pSort)) {
+    if (pSort && ['old', 'res', 'random'].includes(pSort)) {
       sortF = pSort;
       document.querySelectorAll('#sort-filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pSort));
     }

@@ -135,7 +135,23 @@ SEASONS = ("春", "夏", "秋", "冬", None)
 WEBP_QUALITY = 80
 SMALL_WIDTH = 1080  # 方向 4：手机省流量版统一 1080 宽，按原图比例算高
 DESKTOP_SMALL_WIDTH = 1920  # 桌面省流量版统一 1920 宽（16:9 即 1920×1080）
-KINDS = (None, "desktop")  # kind 只允许缺省（手机）或 "desktop"（桌面）
+# kind 注册表：缺省/"phone"=手机。以后加平板/超宽屏/方形等新设备，
+# 只需在这里加一行（标签 + 省流量版宽度），入库目录、详情文案、
+# 系列页、首页筛选都会自动跟上，不用改别处。
+KIND_LABELS = {"phone": "手机", "desktop": "桌面", "tablet": "平板",
+               "ultrawide": "超宽屏", "square": "方形"}
+KIND_SMALL_WIDTH = {"phone": 1080, "desktop": 1920, "tablet": 1440,
+                    "ultrawide": 1920, "square": 1080}
+KINDS = (None,) + tuple(KIND_LABELS)
+
+
+def kind_of(rec):
+    """记录的设备类型：缺省为手机。"""
+    return rec.get("kind") or "phone"
+
+
+def kind_label(rec):
+    return KIND_LABELS.get(kind_of(rec), kind_of(rec)) + "壁纸"
 SMALL_QUALITY = 78
 LICENSE_TEXT = "AI 生成 · 个人免费使用"
 
@@ -254,10 +270,10 @@ def make_small(src_path, wid, kind=None):
     原图宽 <= 目标宽时小图即原图（原样复制，不放大）。
     KB 口径与现有 JSON 一致：round(字节数 / 1024)。
     """
-    desktop = kind == "desktop"
-    small_dir = DESKTOP_SMALL_DIR if desktop else SMALL_DIR
-    small_width = DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH
-    rel = f"images/{'desktop' if desktop else 'phone'}/small/{wid}.webp"
+    kind = kind or "phone"
+    small_dir = os.path.join(SITE_ROOT, "images", kind, "small")
+    small_width = KIND_SMALL_WIDTH.get(kind, SMALL_WIDTH)
+    rel = f"images/{kind}/small/{wid}.webp"
     os.makedirs(small_dir, exist_ok=True)
     target = os.path.join(small_dir, f"{wid}.webp")
     with Image.open(src_path) as im:
@@ -451,18 +467,15 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     related = [o for _, _, _, o in scored[:6]]
     related_html = "".join(
         f'<a class="rel-card" href="{o["id"]}.html">'
-        f'<img{" class=\"desktop\"" if o.get("kind") == "desktop" else ""} '
+        f'<img style="aspect-ratio:{o["width"]}/{o["height"]}" '
         f'src="../{o["file"]}" alt="{o["title"]}" loading="lazy">'
         f'<span>{o["title"]}</span></a>'
         for o in related)
-    # kind 决定文案：缺省手机，desktop 桌面。手机文案与改造前逐字一致；
-    # 桌面专属样式只在桌面详情页（或推荐里有桌面图时）注入，手机页不带。
-    desktop = w.get("kind") == "desktop"
-    kind_label = "桌面壁纸" if desktop else "手机壁纸"
+    # kind 决定文案（手机/桌面/平板…），标签来自 KIND_LABELS 注册表。
+    kind = kind_of(w)
+    desktop = kind != "phone"
+    kind_label = KIND_LABELS.get(kind, kind) + "壁纸"
     extra_style = ""
-    if desktop or any(o.get("kind") == "desktop" for o in related):
-        extra_style = ("\n<style>.rel-card img.desktop{aspect-ratio:16/9}"
-                       "</style>")
     page_title = (f"{w['title']} | {w['width']}×{w['height']} {kind_label} | "
                   f"{site_name}")
     meta_desc = (f"{w.get('caption') or ''} {w['title']}，{w['category']}{kind_label}，"
@@ -502,7 +515,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
             f'<p class="dl-alt">省流量版 '
             f'<a href="../{w["small_file"]}" '
             f'download="ai-wallpaper-{w["id"]}-small.webp">'
-            f'{w.get("small_width", DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH)}×'
+            f'{w.get("small_width", KIND_SMALL_WIDTH.get(kind, SMALL_WIDTH))}×'
             f'{w.get("small_height", "")} · '
             f'{fmt_size(w.get("small_file_size_kb"))}</a>'
             f'（适合流量下载）</p>')
@@ -513,7 +526,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     # 不写浏览/下载量（静态站没有真实计数，不造假数字）。
     rows = [
         ("尺寸", f"{w['width']}×{w['height']}"
-                 + ("（桌面壁纸）" if desktop else "")),
+                 + (f"（{kind_label}）" if desktop else "")),
         ("原图大小", fmt_size(w.get("file_size_kb"))),
         ("上传日期", w.get("date") or ""),
         ("系列", series_name or ""),
@@ -522,7 +535,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     ]
     if w.get("small_file"):
         rows.insert(2, ("省流量版",
-                        f"{w.get('small_width', DESKTOP_SMALL_WIDTH if desktop else SMALL_WIDTH)}×"
+                        f"{w.get('small_width', KIND_SMALL_WIDTH.get(kind, SMALL_WIDTH))}×"
                         f"{w.get('small_height', '')} · "
                         f"{fmt_size(w.get('small_file_size_kb'))}"))
     if w.get("model"):
@@ -547,7 +560,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         tags_html=tags_html, related_html=related_html,
         dl_alt_html=dl_alt_html, info_html=info_html,
         story_html=story_html, extra_style=extra_style,
-        dl_kind=" 桌面壁纸" if desktop else "",
+        dl_kind=f" {kind_label}" if desktop else "",
     )
 
 
@@ -618,7 +631,7 @@ def build_series_pages(data, dry_run=False):
     封面取系列内最新一张（date 最大、编号最大）；页内列出该系列全部图。
     返回生成的页面路径列表。
     """
-    wallpapers = sorted(data["wallpapers"], key=lambda w: w["id"])
+    wallpapers = sorted(data["wallpapers"], key=lambda w: int(w["id"].split("-")[1]))
     base_url = data.get("site", {}).get("base_url", "https://images.anemy.org")
     site_name = data.get("site", {}).get("name", "AI 壁纸库")
     pages = []
@@ -628,29 +641,26 @@ def build_series_pages(data, dry_run=False):
             continue
         cover = max(items, key=lambda w: (w.get("date") or "", w["id"]))
         latest = max(w.get("date") or "" for w in items)
-        desktop = s.get("kind") == "desktop"
+        desktop = kind_of(s) != "phone"
         cards = "".join(
             f'<div class="card"><a href="{w["id"]}.html">'
-            f'<img{" class=\"desktop\"" if w.get("kind") == "desktop" else ""} '
+            f'<img style="aspect-ratio:{w["width"]}/{w["height"]}" '
             f'src="../{w["file"]}" alt="{w["title"]}" loading="lazy">'
             f'</a><div class="meta"><b><a href="{w["id"]}.html">'
             f'{w["title"]}</a></b><span>{w["width"]}×{w["height"]}</span>'
             f'</div></div>' for w in items)
-        # 桌面系列：网格卡 16/9、列宽放宽、封面/辑首图横版放大；
-        # 手机系列 extra_style/grid_class 为空，输出与改造前逐字一致。
-        if desktop or any(w.get("kind") == "desktop" for w in items):
+        # 非手机系列：列宽放宽、封面/辑首图放大；卡片比例按真实尺寸内联。
+        if desktop:
             extra_style = (
                 "\n<style>.grid.desktop{grid-template-columns:"
                 "repeat(auto-fill,minmax(320px,1fr))}"
-                ".grid.desktop .card img{aspect-ratio:16/9}"
-                ".card img.desktop{aspect-ratio:16/9}"
                 ".cover img{width:420px;max-width:100%}"
                 ".series-story img{width:300px;max-width:100%}"
                 "@media(max-width:640px){.grid.desktop{grid-template-columns:"
                 "repeat(auto-fill,minmax(240px,1fr))}.cover img{width:100%}"
                 ".series-story{flex-direction:column}"
                 ".series-story img{width:100%}}</style>")
-            grid_class = " desktop" if desktop else ""
+            grid_class = " desktop"
         else:
             extra_style = ""
             grid_class = ""
@@ -698,7 +708,7 @@ def build_series_pages(data, dry_run=False):
             cover_title=cover["title"], cards_html=cards,
             series_story_html=series_story_html,
             base_url=base_url, site_name=site_name, json_ld=json_ld,
-            kind_label="桌面壁纸" if desktop else "手机壁纸",
+            kind_label=kind_label(s),
             extra_style=extra_style, grid_class=grid_class)
         path = os.path.join(PAGES_DIR, f"series-{s['id']}.html")
         pages.append(path)
@@ -783,7 +793,7 @@ def build_about_page(data, dry_run=False):
 
     返回 [路径]；dry_run 时只打印计划，不写盘。
     """
-    wallpapers = sorted(data["wallpapers"], key=lambda w: w["id"])
+    wallpapers = sorted(data["wallpapers"], key=lambda w: int(w["id"].split("-")[1]))
     base_url = data.get("site", {}).get("base_url", "https://images.anemy.org")
     site_name = data.get("site", {}).get("name", "AI 壁纸库")
     total = len(wallpapers)
@@ -936,7 +946,7 @@ def build_changelog(data, dry_run=False):
     系列页）、张数、该批标题列表（全列，链到各自详情页）。JSON-LD 用
     CollectionPage（ItemList 列出各批）。返回 [路径]；dry_run 只打印。
     """
-    wallpapers = sorted(data["wallpapers"], key=lambda w: w["id"])
+    wallpapers = sorted(data["wallpapers"], key=lambda w: int(w["id"].split("-")[1]))
     base_url = data.get("site", {}).get("base_url", "https://images.anemy.org")
     site_name = data.get("site", {}).get("name", "AI 壁纸库")
     series_map = {s["id"]: s for s in data.get("series", [])}
@@ -1040,7 +1050,7 @@ def rebuild_pages(data, dry_run=False):
 
     返回 (page_paths, sitemap_path)；dry_run 时只打印计划，不写盘。
     """
-    wallpapers = sorted(data["wallpapers"], key=lambda w: w["id"])
+    wallpapers = sorted(data["wallpapers"], key=lambda w: int(w["id"].split("-")[1]))
     base_url = data.get("site", {}).get("base_url", "https://images.anemy.org")
     site_name = data.get("site", {}).get("name", "AI 壁纸库")
     series_map = {s["id"]: s.get("name", "") for s in data.get("series", [])}
@@ -1111,11 +1121,11 @@ def validate_inputs(incoming, meta):
                 sys.exit("错误：metadata.json 的 series.desc 必须是字符串")
             if s.get("kind") not in KINDS:
                 sys.exit(f"错误：metadata.json 的 series.kind 非法："
-                         f"{s.get('kind')!r}（只允许 \"desktop\" 或不填=手机）")
+                         f"{s.get('kind')!r}（只允许 {tuple(KIND_LABELS)} 或不填=手机）")
             series_info = {"name": str(s["name"]).strip(),
                            "desc": str(s.get("desc") or "")}
-            if s.get("kind") == "desktop":
-                series_info["kind"] = "desktop"
+            if s.get("kind") and s.get("kind") != "phone":
+                series_info["kind"] = s["kind"]
     else:
         sys.exit("错误：metadata.json 顶层必须是数组或对象")
     if len(entries) != len(files):
@@ -1146,7 +1156,7 @@ def validate_inputs(incoming, meta):
                 sys.exit(f"错误：metadata 第 {i + 1} 条 seed 必须是正整数")
         if e.get("kind") not in KINDS:
             sys.exit(f"错误：metadata 第 {i + 1} 条 kind 非法："
-                     f"{e.get('kind')!r}（只允许 \"desktop\" 或不填=手机）")
+                     f"{e.get('kind')!r}（只允许 {tuple(KIND_LABELS)} 或不填=手机）")
         if "story" in e and e["story"] is not None:
             if not isinstance(e["story"], str) or not e["story"].strip():
                 sys.exit(f"错误：metadata 第 {i + 1} 条 story 必须是非空字符串")
@@ -1187,8 +1197,8 @@ def resolve_series(data, series_info):
                 return s["id"], None
         new_s = {"id": next_series_id(series),
                  "name": series_info["name"], "desc": series_info["desc"]}
-        if series_info.get("kind") == "desktop":
-            new_s["kind"] = "desktop"
+        if series_info.get("kind"):
+            new_s["kind"] = series_info["kind"]
         return new_s["id"], new_s
     wallpapers = data.get("wallpapers", [])
     if not wallpapers:
@@ -1218,8 +1228,8 @@ def add_batch(incoming, meta, dry_run=False):
     for k, (path, e, (w, h)) in enumerate(zip(files, entries, sizes)):
         n = start + k
         wid = f"wp-{n:02d}"
-        desktop = e.get("kind") == "desktop"
-        target_dir = DESKTOP_DIR if desktop else PHONE_DIR
+        kind = e.get("kind") or "phone"
+        target_dir = os.path.join(SITE_ROOT, "images", kind)
         target = os.path.join(target_dir, f"{wid}.webp")
         if os.path.exists(target):
             sys.exit(f"错误：目标文件已存在，不会覆盖：{target}")
@@ -1227,8 +1237,8 @@ def add_batch(incoming, meta, dry_run=False):
             "id": wid, "title": e["title"], "category": e["category"],
             "season": e.get("season"), "batch": new_batch,
             "series": series_id, "date": today,
-            "kind": "desktop" if desktop else None,
-            "file": f"images/{'desktop' if desktop else 'phone'}/{wid}.webp",
+            "kind": kind if kind != "phone" else None,
+            "file": f"images/{kind}/{wid}.webp",
             "width": w, "height": h,
             "caption": e.get("caption") or "", "src": path, "target": target,
             "tags": (e.get("tags") or
@@ -1279,7 +1289,7 @@ def add_batch(incoming, meta, dry_run=False):
         rec["small_file"], rec["small_width"] = small_file, sw
         rec["small_height"], rec["small_file_size_kb"] = sh, skb
         wallpapers.append(rec)
-    wallpapers.sort(key=lambda w: w["id"])
+    wallpapers.sort(key=lambda w: int(w["id"].split("-")[1]))
     save_data(data)
     rebuild_pages(data)
     print(f"完成：{len(plan)} 张已入库，wallpapers.json、详情页、sitemap 已更新。")
