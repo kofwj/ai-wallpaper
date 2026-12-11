@@ -120,6 +120,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .series-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line)}
 .series-card img{width:74px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block;background:#ece5cf}
 .series-card img.desktop{width:132px;aspect-ratio:16/9}
+.series-card.more-hidden{display:none}
+.series-more{display:none;margin:16px auto 0;padding:10px 28px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-size:14px;letter-spacing:.1em;cursor:pointer;font-family:inherit}
+.series-more:hover{border-color:var(--accent);color:var(--accent)}
 .series-card b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.08em}
 .series-card span{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--soft);margin-top:4px;line-height:1.7}
 
@@ -199,7 +202,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     </div>
     <div class="filter-group"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
-<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button>
+<button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button>
       </div>
     </div>
     <div class="filter-group"><span class="filter-label">系列</span>
@@ -226,6 +229,7 @@ footer b{color:var(--ink);font-weight:500;letter-spacing:.14em}
     <p class="section-sub">每个系列一个合集页，点封面进去看全部。</p>
   </div>
   <div class="series-cards" id="series-cards"></div>
+  <div style="text-align:center"><button class="series-more" id="series-more"></button></div>
   <div class="tag-status" id="tag-status"></div>
   <div class="grid" id="grid"></div>
   <div class="load-more" id="load-more" style="display:none"><button type="button" id="load-more-btn">加载更多</button><p id="load-more-info"></p></div>
@@ -574,19 +578,34 @@ function buildBanner() {
 function buildSeriesCards() {
   const box = document.getElementById('series-cards');
   box.innerHTML = '';
-  S.forEach(s => {
+  const ordered = [...S].sort((a, b) => b.id.localeCompare(a.id));
+  let shown = 0;
+  ordered.forEach(s => {
     const items = W.filter(w => w.series === s.id);
     if (!items.length) return;
     const cover = items.reduce((a, b) => (b.date > a.date || (b.date === a.date && b.id > a.id)) ? b : a);
     const latest = items.reduce((m, w) => w.date > m ? w.date : m, '');
     const a = document.createElement('a');
-    a.className = 'series-card';
+    a.className = 'series-card' + (shown >= 6 ? ' more-hidden' : '');
+    shown++;
     a.href = `pages/series-${s.id}.html`;
     a.innerHTML = `<img style="width:${cover.width >= cover.height ? 132 : 74}px;aspect-ratio:${cover.width}/${cover.height}" src="${cover.small_file || cover.file}" alt="${s.name}系列封面：${cover.title}" loading="lazy">` +
       `<span><b>${s.name}</b><span>${items.length} 张 · 最近更新 ${latest}</span>` +
       `<span>${s.desc || ''}</span></span>`;
     box.appendChild(a);
   });
+  const moreBtn = document.getElementById('series-more');
+  if (shown > 6) {
+    let expanded = false;
+    moreBtn.style.display = 'inline-block';
+    moreBtn.textContent = `查看更多系列（共 ${shown} 个）`;
+    moreBtn.onclick = () => {
+      expanded = !expanded;
+      box.querySelectorAll('.series-card').forEach((c, i) =>
+        c.classList.toggle('more-hidden', !expanded && i >= 6));
+      moreBtn.textContent = expanded ? '收起系列' : `查看更多系列（共 ${shown} 个）`;
+    };
+  }
 }
 
 // 系列筛选按钮由 wallpapers.json 的 series 数组生成（全部系列 + 每个系列名）。
@@ -621,6 +640,10 @@ function init(data) {
     document.getElementById('sub').textContent =
       `${W.length} 张壁纸 · ${S.length} 个系列 · 持续更新 · 每周上新 · AI 生成 · 免费下载 · 点图看大图`;
     document.querySelector('#filters button[data-f="all"]').textContent = `全部 ${W.length}`;
+    document.querySelectorAll('#filters button[data-f]').forEach(b => {
+      if (b.dataset.f !== 'all' && !W.some(w => w.category === b.dataset.f))
+        b.style.display = 'none';
+    });
     buildKindFilters();
     buildSeriesFilters();
     buildBanner();
@@ -650,7 +673,7 @@ function init(data) {
     const pTag = params.get('tag');
     if (pTag) tagF = pTag;
     const pCat = params.get('category');
-    if (pCat && ['山水', '花木', '水景', '夜色'].includes(pCat)) {
+    if (pCat && ['山水', '花木', '水景', '夜色', '生肖'].includes(pCat)) {
       catF = pCat;
       document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x.dataset.f === pCat));
     }
