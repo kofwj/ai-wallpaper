@@ -1,0 +1,262 @@
+{
+  "site": {
+    "name": "山水之间 · AI 壁纸",
+    "base_url": "https://images.anemy.org"
+  },
+  "wallpapers": [
+    {
+      "id": "wp-01",
+      "title": "晨雾青山孤松",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-01.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "雾起青山，一松独立，看尽晨光初醒。"
+    },
+    {
+      "id": "wp-02",
+      "title": "雪后山峦",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-02.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "雪落无声，群山披素，天地一色清。"
+    },
+    {
+      "id": "wp-03",
+      "title": "秋日红枫溪流",
+      "category": "花木",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-03.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "红枫映溪，秋水东流，一叶知秋意。"
+    },
+    {
+      "id": "wp-04",
+      "title": "月夜山湖",
+      "category": "夜色",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-04.webp",
+      "width": 1120,
+      "height": 2240,
+      "caption": "月挂中天，湖光如镜，夜色正清凉。"
+    },
+    {
+      "id": "wp-05",
+      "title": "云海日出",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-05.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "云海翻涌，日出东方，金光洒满峰峦。"
+    },
+    {
+      "id": "wp-06",
+      "title": "春日桃花山谷",
+      "category": "花木",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-06.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "桃花开满山谷，春风十里，落英缤纷。"
+    },
+    {
+      "id": "wp-07",
+      "title": "夏日竹林小径",
+      "category": "花木",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-07.webp",
+      "width": 1008,
+      "height": 2128,
+      "caption": "竹影摇曳，夏风习习，小径通幽处。"
+    },
+    {
+      "id": "wp-08",
+      "title": "冬日红梅雪枝",
+      "category": "花木",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-08.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "红梅傲雪，暗香浮动，寒冬也有暖色。"
+    },
+    {
+      "id": "wp-09",
+      "title": "山涧瀑布",
+      "category": "水景",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-09.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "飞瀑直下，山涧轰鸣，水声洗去尘心。"
+    },
+    {
+      "id": "wp-10",
+      "title": "湖畔芦苇黄昏",
+      "category": "水景",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-10.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "芦苇摇曳，黄昏湖畔，晚霞染尽天边。"
+    },
+    {
+      "id": "wp-11",
+      "title": "梯田晨光",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-11.webp",
+      "width": 1008,
+      "height": 2128,
+      "caption": "晨光洒落层层梯田，山间一片金黄。"
+    },
+    {
+      "id": "wp-12",
+      "title": "雨后青山云雾",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-12.webp",
+      "width": 1120,
+      "height": 2240,
+      "caption": "雨后初霁，云雾缭绕，青山更显苍翠。"
+    },
+    {
+      "id": "wp-13",
+      "title": "山寺钟声秋林",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-13.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "古寺隐于秋林，钟声悠远，心境空明。"
+    },
+    {
+      "id": "wp-14",
+      "title": "江面孤舟渔火",
+      "category": "水景",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-14.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "孤舟江上，渔火点点，夜色温柔。"
+    },
+    {
+      "id": "wp-15",
+      "title": "高山草甸野花",
+      "category": "花木",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-15.webp",
+      "width": 1008,
+      "height": 2240,
+      "caption": "野花开满高山草甸，夏日山风轻拂。"
+    },
+    {
+      "id": "wp-16",
+      "title": "松林雾中山道",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-16.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "雾锁松林，山道蜿蜒，一步一风景。"
+    },
+    {
+      "id": "wp-17",
+      "title": "雪夜小屋灯笼",
+      "category": "夜色",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-17.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "雪夜小屋，灯笼暖光，归家的方向。"
+    },
+    {
+      "id": "wp-18",
+      "title": "春江花月夜",
+      "category": "夜色",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-18.webp",
+      "width": 1120,
+      "height": 2240,
+      "caption": "春江潮水连海平，花月相映，夜色如诗。"
+    },
+    {
+      "id": "wp-19",
+      "title": "云端飞鹤",
+      "category": "山水",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-19.webp",
+      "width": 1008,
+      "height": 2128,
+      "caption": "仙鹤飞越云端，翱翔于群山之上。"
+    },
+    {
+      "id": "wp-20",
+      "title": "远山归帆落日",
+      "category": "水景",
+      "season": null,
+      "batch": 1,
+      "file": "images/phone/wp-20.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "落日熔金，归帆远影，江天一色。"
+    }
+  ],
+  "extras": [
+    {
+      "id": "extra-01",
+      "title": "水墨壁纸测试",
+      "file": "images/phone/extra-01-wallpaper.webp",
+      "width": 1152,
+      "height": 2048,
+      "caption": "水墨山水试作，留白之间见山水。"
+    },
+    {
+      "id": "extra-02",
+      "title": "绘本熊猫",
+      "file": "images/phone/extra-02-picturebook.webp",
+      "width": 1920,
+      "height": 1280,
+      "caption": "憨态可掬的熊猫，绘本里的森林朋友。"
+    },
+    {
+      "id": "extra-03",
+      "title": "橘猫头像",
+      "file": "images/phone/extra-03-avatar.webp",
+      "width": 1600,
+      "height": 1600,
+      "caption": "圆滚滚的橘猫，治愈每一刻。"
+    },
+    {
+      "id": "extra-04",
+      "title": "白瓷茶壶产品图",
+      "file": "images/phone/extra-04-product.webp",
+      "width": 1920,
+      "height": 1280,
+      "caption": "白瓷茶壶，素雅简约，器物之美。"
+    }
+  ]
+}
