@@ -131,7 +131,7 @@ PAGES_DIR = os.path.join(SITE_ROOT, "pages")
 SITEMAP_PATH = os.path.join(SITE_ROOT, "sitemap.xml")
 FEED_PATH = os.path.join(SITE_ROOT, "feed.xml")
 
-CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖", "星座", "萌宠", "节气")
+CATEGORIES = ("山水", "花木", "水景", "夜色", "生肖", "星座", "萌宠", "节气", "传统色")
 SEASONS = ("春", "夏", "秋", "冬", None)
 WEBP_QUALITY = 80
 SMALL_WIDTH = 1080  # 方向 4：手机省流量版统一 1080 宽，按原图比例算高
@@ -575,7 +575,7 @@ SERIES_TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{series_name} · {count} 张{kind_label} | {site_name}</title>
-<meta name="description" content="{series_desc} {site_name}「{series_name}」系列，共 {count} 张 AI 水墨{kind_label}，免费下载。">
+<meta name="description" content="{series_desc} {site_name}「{series_name}」系列，共 {count} 张 AI {kind_label}，免费下载。">
 <link rel="canonical" href="{base_url}/pages/series-{series_id}.html">
 <meta property="og:title" content="{series_name} · {site_name}">
 <meta property="og:description" content="{series_desc}">
