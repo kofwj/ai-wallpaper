@@ -235,7 +235,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <section class="related"><h2>同系列推荐</h2><p class="rel-sub">同系列优先，同标签补足。</p><div class="rel-grid">{related_html}</div></section>
 <nav>{prev}{next}</nav>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -623,7 +623,7 @@ footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1p
 {series_story_html}
 <div class="grid{grid_class}">{cards_html}</div>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -761,7 +761,7 @@ h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;let
 p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 .stats{{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}} .stats div{{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;text-align:center}} .stats b{{display:block;font-family:var(--serif);font-weight:900;font-size:30px;color:var(--seal)}} .stats span{{font-size:12.5px;letter-spacing:.12em;color:var(--soft)}}
 h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:40px 0 4px}}
-table.series{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:16px}} table.series th,table.series td{{padding:12px 18px;text-align:left;border-top:1px solid var(--line-soft);font-size:14.5px}} table.series tr:first-child th,table.series tr:first-child td{{border-top:none}} table.series th{{width:110px}} table.series th a{{color:var(--seal);text-decoration:none}} table.series th a:hover{{text-decoration:underline}} table.series td{{color:var(--ink-soft)}}
+table.series{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:16px}} table.series th,table.series td{{padding:12px 18px;text-align:left;border-top:1px solid var(--line-soft);font-size:14.5px}} table.series tr:first-child th,table.series tr:first-child td{{border-top:none}} table.series th{{width:130px;white-space:nowrap}} table.series td.count{{width:76px;white-space:nowrap;color:var(--faint)}} table.series th a{{color:var(--seal);text-decoration:none}} table.series th a:hover{{text-decoration:underline}} table.series td{{color:var(--ink-soft)}}
 .links{{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 0}} .links a{{display:inline-block;text-decoration:none;padding:11px 24px;border-radius:999px;font-size:14px;letter-spacing:.08em;border:1px solid var(--line);color:var(--ink-soft);background:var(--card)}} .links a.primary{{background:var(--ink);border-color:var(--ink);color:#f5f1e6}} .links a:hover{{border-color:var(--ink);color:var(--ink)}} .links a.primary:hover{{background:var(--accent);border-color:var(--accent);color:#f5f1e6}}
 footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}}}}
@@ -786,7 +786,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <a href="guide.html">设为壁纸教程</a>
 </div>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -807,7 +807,7 @@ def build_about_page(data, dry_run=False):
     for s in data.get("series", []):
         n = sum(1 for w in wallpapers if w.get("series") == s["id"])
         rows += (f'<tr><th><a href="series-{s["id"]}.html">'
-                 f'{s.get("name", "")}</a></th><td>{n} 张</td>'
+                 f'{s.get("name", "")}</a></th><td class="count">{n} 张</td>'
                  f'<td>{s.get("desc", "")}</td></tr>')
     ld = {"@context": "https://schema.org", "@type": "AboutPage",
           "name": f"关于本站 | {site_name}",
@@ -937,7 +937,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <p class="cap">每一批新图的上线记录：日期、所属系列与全部标题。最新的一批在最上面。</p>
 {batches_html}
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
