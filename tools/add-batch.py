@@ -212,7 +212,7 @@ nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding
 </style>{extra_style}
 </head>
 <body>
-<header class="masthead"><a class="mh-back" href="../index.html">← 返回画廊</a><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
 <main>
 <div class="head">
 <div class="head-main">
@@ -228,8 +228,6 @@ nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding
 </div>
 <figure><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}"></figure>
 {story_html}
-<div class="meta"><span>系列：{series_name}</span><span>分类：{category}</span>{season}<span>尺寸：{width}×{height}</span><span>第 {batch} 批</span></div>
-<p class="dl-wrap"><a class="dl" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图（{width}×{height}{dl_kind}）</a></p>
 {dl_alt_html}
 <p class="fav-wrap"><button class="fav" type="button" id="fav-btn">☆ 收藏这张</button> <span style="font-size:13px;color:var(--soft)">只保存在这台设备上</span></p>
 <script>(function(){{var KEY='ai-wallpaper-favs',id='{id}';var btn=document.getElementById('fav-btn');function load(){{try{{return JSON.parse(localStorage.getItem(KEY)||'[]');}}catch(e){{return [];}}}}function save(v){{try{{localStorage.setItem(KEY,JSON.stringify(v));}}catch(e){{}}}}function paint(){{var f=load();var on=f.indexOf(id)>=0;btn.textContent=on?'★ 已收藏':'☆ 收藏这张';btn.className=on?'fav on':'fav';}}btn.onclick=function(){{var f=load();var i=f.indexOf(id);if(i>=0){{f.splice(i,1);}}else{{f.push(id);}}save(f);paint();}};paint();}})();</script>
@@ -614,7 +612,7 @@ p.count{{margin:10px 0 0;font-size:13.5px;letter-spacing:.1em;color:var(--soft)}
 </style>{extra_style}
 </head>
 <body>
-<header class="masthead"><a class="mh-back" href="../index.html">← 返回画廊</a><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
 <main>
 <p class="eyebrow">SERIES</p>
 <h1>{series_name}</h1>
@@ -761,7 +759,7 @@ table.series{{width:100%;border-collapse:collapse;background:var(--card);border:
 </style>
 </head>
 <body>
-<header class="masthead"><a class="mh-back" href="../index.html">← 返回画廊</a><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
 <main>
 <p class="eyebrow">ABOUT · 关于本站</p>
 <h1>关于本站</h1>
@@ -915,7 +913,7 @@ h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;let
 </style>
 </head>
 <body>
-<header class="masthead"><a class="mh-back" href="../index.html">← 返回画廊</a><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
 <main>
 <p class="eyebrow">CHANGELOG · 更新日志</p>
 <h1>更新日志</h1>

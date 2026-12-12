@@ -54,7 +54,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .rule i::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;margin-left:-3px;background:var(--seal);transform:rotate(45deg)}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline;padding-top:26px}
+.toolbar{display:flex;flex-direction:column;gap:10px;padding-top:26px}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:flex-start}
 .filter-group{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .filter-group.wide{flex:1 1 100%}
 .filter-label{flex:0 0 52px;white-space:nowrap;line-height:38px;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--faint)}
@@ -196,13 +197,13 @@ section{margin:44px 0 72px}
     </div>
   </div>
   <div class="toolbar">
-    <div class="filter-group"><span class="filter-label">设备</span>
+    <div class="toolbar-row"><div class="filter-group"><span class="filter-label">设备</span>
       <div class="filters" id="kind-filters"></div>
     </div>
     <div class="filter-group"><span class="filter-label">分辨率</span>
       <div class="filters" id="res-filters"></div>
     </div>
-    <div class="filter-group wide"><span class="filter-label">分类</span>
+    </div><div class="filter-group wide"><span class="filter-label">分类</span>
       <div class="filters" id="filters">
 <button class="on" data-f="all">全部</button><button data-f="山水">山水</button><button data-f="花木">花木</button><button data-f="水景">水景</button><button data-f="夜色">夜色</button><button data-f="生肖">生肖</button><button data-f="星座">星座</button><button data-f="萌宠">萌宠</button><button data-f="节气">节气</button><button data-f="传统色">传统色</button><button data-f="敦煌">敦煌</button><button data-f="城市">城市</button>
       </div>
@@ -210,7 +211,7 @@ section{margin:44px 0 72px}
     <div class="filter-group wide"><span class="filter-label">系列</span>
       <div class="filters" id="series-filters"></div>
     </div>
-    <div class="filter-group"><span class="filter-label">搜索</span>
+    <div class="toolbar-row"><div class="filter-group"><span class="filter-label">搜索</span>
       <input class="search-box" id="q" type="search" placeholder="搜标题 / 标签，如 红枫" aria-label="搜索壁纸">
       <button class="tool-btn" id="random-btn" type="button">随机一张</button>
       <button class="tool-btn" id="today-btn" type="button">今日壁纸</button>
@@ -223,7 +224,7 @@ section{margin:44px 0 72px}
     <div class="filter-group"><span class="filter-label">收藏</span>
       <button class="tool-btn" id="fav-filter" type="button">我的收藏（0）</button>
       <span class="fav-note">只保存在这台设备上</span>
-    </div>
+    </div></div>
   </div>
   <div class="section-head" style="margin-top:26px">
     <p class="eyebrow">SERIES</p>
