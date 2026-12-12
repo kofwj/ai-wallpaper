@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""打包前自检：分类按钮/页脚一致/内部词/计数/文件存在。任何一项不过退出码 1。"""
+import json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+d = json.load(open("wallpapers.json"))
+W, S = d["wallpapers"], d["series"]
+index = open("index.html").read()
+errs = []
+# 1) 数据里的分类，首页必须有按钮
+cats = sorted(set(w["category"] for w in W))
+for c in cats:
+    if f'data-f="{c}"' not in index: errs.append(f"分类「{c}」首页无筛选按钮")
+# 2) 页脚全站一致（抽查代表页）
+def foot(p):
+    m = re.search(r"<footer>.*?</footer>", open(p).read(), re.S)
+    return m.group(0).replace('href="pages/', 'href="').replace(' · <a href="/feed.xml">RSS 订阅</a>', '') if m else None
+base = foot("index.html")
+for p in ["pages/about.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html",
+          "pages/changelog.html", "404.html", f"pages/{W[-1]['id']}.html", f"pages/series-{S[-1]['id']}.html"]:
+    if foot(p) != base: errs.append(f"页脚不一致: {p}")
+# 3) 访客文案内部词扫描
+JARGON = ["提示词", "测试作", "试作", "pack", "seed", "种子", "cell", "Colab", "wpush", "入库"]
+for s in S:
+    for j in JARGON:
+        if j in (s.get("desc") or ""): errs.append(f"系列 {s['id']} desc 含内部词「{j}」")
+for w in W:
+    for j in ["提示词", "测试作", "试作"]:
+        if j in w["title"] or j in (w.get("caption") or ""): errs.append(f"{w['id']} 标题/说明含内部词「{j}」")
+for e in d.get("extras", []):
+    for j in ["测试", "试作", "产品图"]:
+        if j in e["title"]: errs.append(f"{e['id']} 标题含内部词「{j}」")
+# 4) 计数一致
+sm = open("sitemap.xml").read().count("<loc>")
+if sm != len(W) + len(S) + 6: errs.append(f"sitemap {sm} != 图{len(W)}+系列{len(S)}+6")
+fd = open("feed.xml").read().count("<item>")
+if fd != len(W): errs.append(f"feed {fd} != {len(W)}")
+if sum(1 for w in W if "story" in w) != len(W): errs.append("有图缺故事")
+# 5) 文件存在
+for w in W:
+    for k in ("file", "small_file"):
+        if not os.path.exists(w[k]): errs.append(f"{w['id']} 缺文件 {w[k]}")
+    if not os.path.exists(f"pages/{w['id']}.html"): errs.append(f"{w['id']} 缺详情页")
+for f in ["googlef4aa49b902f6ff0d.html", "robots.txt", "favicon.svg", "fonts/fonts.css"]:
+    if not os.path.exists(f): errs.append(f"缺 {f}")
+if errs:
+    print("自检未过 %d 项:" % len(errs)); [print(" -", e) for e in errs]; sys.exit(1)
+print(f"自检通过：{len(W)} 张 / {len(S)} 系列 / 分类 {len(cats)} 个 / sitemap {sm} / feed {fd}")

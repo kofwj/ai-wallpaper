@@ -189,7 +189,7 @@ DETAIL_TEMPLATE = """<!doctype html>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
 body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
+a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 .topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
 a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
 a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
@@ -211,7 +211,7 @@ a.tag{{border:1px solid var(--line);background:var(--card);border-radius:999px;p
 .related{{margin:44px 0 0}} .related h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0 0 2px}} .rel-sub{{margin:0 0 16px;font-size:13px;letter-spacing:.06em;color:var(--soft)}}
 .rel-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}} a.rel-card{{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .3s,box-shadow .3s}} a.rel-card:hover{{transform:translateY(-3px);box-shadow:var(--shadow)}} .rel-card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .rel-card span{{display:block;padding:10px 12px;font-size:13.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}} nav a{{color:var(--accent);text-decoration:none;font-size:14px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s,color .2s}} nav a:hover{{border-color:var(--ink);color:var(--ink)}}
-footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
+footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}} .rel-grid{{grid-template-columns:repeat(2,1fr)}}}}
 </style>{extra_style}
 </head>
@@ -595,7 +595,7 @@ SERIES_TEMPLATE = """<!doctype html>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
 body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit}}
+a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}}
 .topbar{{max-width:1120px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
 a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
 a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
@@ -751,7 +751,7 @@ ABOUT_TEMPLATE = """<!doctype html>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
 body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
+a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 .topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
 a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
 a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
@@ -763,7 +763,7 @@ p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:40px 0 4px}}
 table.series{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:16px}} table.series th,table.series td{{padding:12px 18px;text-align:left;border-top:1px solid var(--line-soft);font-size:14.5px}} table.series tr:first-child th,table.series tr:first-child td{{border-top:none}} table.series th{{width:130px;white-space:nowrap}} table.series td.count{{width:76px;white-space:nowrap;color:var(--faint)}} table.series th a{{color:var(--seal);text-decoration:none}} table.series th a:hover{{text-decoration:underline}} table.series td{{color:var(--ink-soft)}}
 .links{{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 0}} .links a{{display:inline-block;text-decoration:none;padding:11px 24px;border-radius:999px;font-size:14px;letter-spacing:.08em;border:1px solid var(--line);color:var(--ink-soft);background:var(--card)}} .links a.primary{{background:var(--ink);border-color:var(--ink);color:#f5f1e6}} .links a:hover{{border-color:var(--ink);color:var(--ink)}} .links a.primary:hover{{background:var(--accent);border-color:var(--accent);color:#f5f1e6}}
-footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
+footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}}}}
 </style>
 </head>
@@ -772,7 +772,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <main>
 <p class="eyebrow">ABOUT · 关于本站</p>
 <h1>关于本站</h1>
-<p class="cap">AI 壁纸库是一个持续更新的 AI 壁纸小站：全部图片由 AI 生成，极简东方水墨风，专为手机竖屏而作，免费下载，仅供个人壁纸使用。</p>
+<p class="cap">东方美学的 AI 壁纸小站：水墨、青花、敦煌、传统色，手机、桌面与头像都有，免费下载。</p>
 <div class="stats">
 <div><b>{total}</b><span>张壁纸</span></div>
 <div><b>{series_count}</b><span>个系列</span></div>
@@ -916,7 +916,7 @@ CHANGELOG_TEMPLATE = """<!doctype html>
 :root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
 *{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
 body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
+a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 .topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
 a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
 a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
@@ -925,7 +925,7 @@ main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
 h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
 p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 .batch{{margin:34px 0 0;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px}} .batch h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0}} .batch .meta{{margin:4px 0 0;font-size:13.5px;color:var(--soft);letter-spacing:.06em}} .batch .meta a{{color:var(--seal);text-decoration:none}} .batch .meta a:hover{{text-decoration:underline}} .batch ul{{margin:14px 0 0;padding-left:0;list-style:none;columns:2;column-gap:28px}} .batch li{{font-size:14px;line-height:2.1}} .batch li a{{text-decoration:none}} .batch li a:hover{{color:var(--accent);text-decoration:underline}}
-footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
+footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
 @media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}} .batch ul{{columns:1}}}}
 </style>
 </head>
@@ -934,7 +934,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <main>
 <p class="eyebrow">CHANGELOG · 更新日志</p>
 <h1>更新日志</h1>
-<p class="cap">每一批新图的上线记录：日期、所属系列与全部标题。最新的一批在最上面。</p>
+<p class="cap">新图上线记录，最新在最上面。</p>
 {batches_html}
 </main>
 <footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>

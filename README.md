@@ -127,3 +127,4 @@
 ## 本地预览
 python3 -m http.server --directory .
 （新首页用 fetch 读 wallpapers.json，直接双击 file:// 打不开。）
+- 打包前必跑自检: python3 tools/check-site.py（分类按钮/页脚一致/内部词/计数/文件存在，不过不打包）
