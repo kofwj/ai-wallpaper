@@ -98,9 +98,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 /* —— 本周上新横幅（方向 6：首屏第一眼就是图） —— */
 .banner{display:flex;min-height:420px;gap:34px;align-items:center;margin:34px 0 0;padding:30px 34px;background:var(--card);border:1px solid var(--line-soft);border-radius:22px}
 .banner.show{display:flex}
+.banner .txt{flex:1 1 300px;min-width:280px}
 .banner .strip{flex:0 1 auto;display:flex;gap:14px;align-items:center;min-width:0}
 .banner .strip a{display:block;flex:0 1 auto;min-width:0}
-.banner .strip img{height:340px;width:auto;max-width:100%;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--line-soft);box-shadow:0 16px 32px -16px rgba(31,35,39,.35)}
+.banner .strip img{height:320px;width:auto;max-width:100%;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--line-soft);box-shadow:0 16px 32px -16px rgba(31,35,39,.35)}
 .banner.landscape .strip img{height:auto;width:460px;max-width:100%}
 .banner .txt{flex:1;min-width:0;text-align:left}
 .banner .txt .eyebrow{justify-content:flex-start}
@@ -580,7 +581,7 @@ function buildBanner() {
     const items = W.filter(w => w.series === s.id);
     if (!items.length) return;
     const d = items.reduce((m, w) => w.date > m ? w.date : m, '');
-    if (d > latestDate || (d === latestDate && (!latestSeries || s.id > latestSeries.id))) {
+    if (d > latestDate || (d === latestDate && (!latestSeries || parseInt(s.id.slice(1)) > parseInt(latestSeries.id.slice(1))))) {
       latestSeries = s; latestDate = d; latestCount = items.length;
     }
   });
@@ -591,6 +592,7 @@ function buildBanner() {
   const strip = document.getElementById('banner-strip');
   const sorted = [...items].sort((a, b) => a.id < b.id ? -1 : 1);
   const picks = cover.width > cover.height ? [cover]
+    : cover.width === cover.height ? [cover, ...sorted.filter(w => w.id !== cover.id)].slice(0, 2)
     : [cover, ...sorted.filter(w => w.id !== cover.id)].slice(0, 3);
   strip.innerHTML = picks.map((w, i) =>
     `<a href="pages/${w.id}.html"><img src="${w.small_file || w.file}" alt="${w.title}" style="aspect-ratio:${w.width}/${w.height}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></a>`).join('');
