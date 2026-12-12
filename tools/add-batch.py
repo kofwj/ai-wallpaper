@@ -184,19 +184,11 @@ DETAIL_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 /* 与首页同一套设计语言：宣纸底 + 墨色字 + 朱红印章点缀。 */
-:root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-*{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
-body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
-.topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
-a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
-a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
 main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-.eyebrow{{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--seal)}}
 h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
-p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 .story{{margin:26px 0 0;background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--seal);border-radius:12px;padding:20px 22px}} .story .story-eyebrow{{margin:0;font-size:11px;font-weight:500;letter-spacing:.34em;color:var(--seal)}} .story p.story-text{{font-family:var(--serif);font-size:16px;line-height:2.1;color:var(--ink-soft);margin:14px 0 0}}
 figure{{margin:28px 0 0}} figure img{{width:100%;height:auto;border-radius:16px;border:1px solid var(--line-soft);box-shadow:0 20px 40px -20px rgba(31,35,39,.28);display:block}}
 .meta{{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}} .meta span{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;letter-spacing:.05em;color:var(--soft)}}
@@ -211,8 +203,8 @@ a.tag{{border:1px solid var(--line);background:var(--card);border-radius:999px;p
 .related{{margin:44px 0 0}} .related h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0 0 2px}} .rel-sub{{margin:0 0 16px;font-size:13px;letter-spacing:.06em;color:var(--soft)}}
 .rel-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}} a.rel-card{{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .3s,box-shadow .3s}} a.rel-card:hover{{transform:translateY(-3px);box-shadow:var(--shadow)}} .rel-card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .rel-card span{{display:block;padding:10px 12px;font-size:13.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}} nav a{{color:var(--accent);text-decoration:none;font-size:14px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s,color .2s}} nav a:hover{{border-color:var(--ink);color:var(--ink)}}
-footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
-@media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}} .rel-grid{{grid-template-columns:repeat(2,1fr)}}}}
+
+@media(max-width:600px){{h1{{font-size:30px}} main{{padding-top:28px}} .rel-grid{{grid-template-columns:repeat(2,1fr)}}}}
 </style>{extra_style}
 </head>
 <body>
@@ -591,16 +583,10 @@ SERIES_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-*{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
-body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}}
-.topbar{{max-width:1120px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
-a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
-a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
+
 main{{max-width:1120px;margin:0 auto;padding:36px 20px 16px}}
-.eyebrow{{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--seal)}}
 h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;letter-spacing:.1em;margin:14px 0 6px}}
 p.desc{{color:var(--ink-soft);font-size:16.5px;margin:8px 0 0}}
 p.count{{margin:10px 0 0;font-size:13.5px;letter-spacing:.1em;color:var(--soft)}}
@@ -608,12 +594,12 @@ p.count{{margin:10px 0 0;font-size:13.5px;letter-spacing:.1em;color:var(--soft)}
 .series-story{{display:flex;gap:24px;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px;margin:28px 0 0;align-items:flex-start}} .series-story img{{width:150px;border-radius:12px;border:1px solid var(--line-soft);display:block;flex:none}} .series-story .story-eyebrow{{margin:0;font-size:11px;font-weight:500;letter-spacing:.34em;color:var(--seal)}} .series-story h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em;margin:10px 0 0}} .series-story p.story-text{{font-family:var(--serif);font-size:15.5px;line-height:2.0;color:var(--ink-soft);margin:12px 0 0}} .series-story a.more{{display:inline-block;margin-top:16px;color:var(--seal);text-decoration:none;font-size:14px;letter-spacing:.08em}} .series-story a.more:hover{{text-decoration:underline}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin:28px 0 8px;align-items:start}}
 .card{{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s}} .card:hover{{transform:translateY(-5px);box-shadow:0 16px 32px -16px rgba(31,35,39,.22)}} .card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .card .meta{{padding:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}} .card .meta b{{font-size:15px;font-weight:500;flex:1;min-width:0}} .card .meta b a{{text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .card .meta b a:hover{{color:var(--accent);text-decoration:underline}} .card .meta span{{font-size:12px;color:var(--faint);white-space:nowrap}}
-footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
+
 @media(max-width:640px){{h1{{font-size:32px}} .grid{{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}} .cover img{{width:140px}}}}
 </style>{extra_style}
 </head>
 <body>
-<div class="topbar"><a class="back" href="../index.html">← 返回画廊</a><a class="brand" href="../index.html">{site_name}</a></div>
+<div class="topbar wide"><a class="back" href="../index.html">← 返回画廊</a><a class="brand" href="../index.html">{site_name}</a></div>
 <main>
 <p class="eyebrow">SERIES</p>
 <h1>{series_name}</h1>
@@ -747,24 +733,16 @@ ABOUT_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-*{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
-body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
-.topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
-a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
-a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
 main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-.eyebrow{{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--seal)}}
 h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
-p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 .stats{{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}} .stats div{{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;text-align:center}} .stats b{{display:block;font-family:var(--serif);font-weight:900;font-size:30px;color:var(--seal)}} .stats span{{font-size:12.5px;letter-spacing:.12em;color:var(--soft)}}
 h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:40px 0 4px}}
 table.series{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:16px}} table.series th,table.series td{{padding:12px 18px;text-align:left;border-top:1px solid var(--line-soft);font-size:14.5px}} table.series tr:first-child th,table.series tr:first-child td{{border-top:none}} table.series th{{width:130px;white-space:nowrap}} table.series td.count{{width:76px;white-space:nowrap;color:var(--faint)}} table.series th a{{color:var(--seal);text-decoration:none}} table.series th a:hover{{text-decoration:underline}} table.series td{{color:var(--ink-soft)}}
 .links{{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 0}} .links a{{display:inline-block;text-decoration:none;padding:11px 24px;border-radius:999px;font-size:14px;letter-spacing:.08em;border:1px solid var(--line);color:var(--ink-soft);background:var(--card)}} .links a.primary{{background:var(--ink);border-color:var(--ink);color:#f5f1e6}} .links a:hover{{border-color:var(--ink);color:var(--ink)}} .links a.primary:hover{{background:var(--accent);border-color:var(--accent);color:#f5f1e6}}
-footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
-@media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}}}}
+
+@media(max-width:600px){{h1{{font-size:30px}} main{{padding-top:28px}}}}
 </style>
 </head>
 <body>
@@ -912,21 +890,13 @@ CHANGELOG_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{{--paper:#f5f1e6;--card:#fdfbf4;--ink:#1f2327;--ink-soft:#3d434a;--soft:#6f6a5c;--faint:#9a937e;--line:#ddd2b8;--line-soft:#e8e0cb;--seal:#b3372c;--accent:#2f4b5c;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-*{{box-sizing:border-box}} ::selection{{background:rgba(179,55,44,.16)}}
-body{{margin:0;background:linear-gradient(180deg,#f7f3e8 0,#f5f1e6 340px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}a:hover{{color:var(--seal)}} a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
-.topbar{{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline}}
-a.back{{color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em}} a.back:hover{{color:var(--ink)}}
-a.brand{{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}}
 main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-.eyebrow{{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--seal)}}
 h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
-p.cap{{color:var(--ink-soft);font-size:16.5px;line-height:1.9;margin:8px 0 0}}
 .batch{{margin:34px 0 0;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px}} .batch h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0}} .batch .meta{{margin:4px 0 0;font-size:13.5px;color:var(--soft);letter-spacing:.06em}} .batch .meta a{{color:var(--seal);text-decoration:none}} .batch .meta a:hover{{text-decoration:underline}} .batch ul{{margin:14px 0 0;padding-left:0;list-style:none;columns:2;column-gap:28px}} .batch li{{font-size:14px;line-height:2.1}} .batch li a{{text-decoration:none}} .batch li a:hover{{color:var(--accent);text-decoration:underline}}
-footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:12.5px;line-height:2.1;letter-spacing:.08em}}footer a{{color:var(--ink-soft);text-decoration:none}}footer a:hover{{color:var(--seal)}} footer a{{color:var(--ink-soft);text-decoration:none}} footer a:hover{{color:var(--ink);text-decoration:underline}}
-@media(max-width:600px){{h1{{font-size:30px}} .topbar{{padding-top:20px}} main{{padding-top:28px}} .batch ul{{columns:1}}}}
+
+@media(max-width:600px){{h1{{font-size:30px}} main{{padding-top:28px}} .batch ul{{columns:1}}}}
 </style>
 </head>
 <body>

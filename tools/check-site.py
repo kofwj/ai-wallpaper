@@ -19,12 +19,13 @@ base = foot("index.html")
 for p in ["pages/about.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html",
           "pages/changelog.html", "404.html", f"pages/{W[-1]['id']}.html", f"pages/series-{S[-1]['id']}.html"]:
     if foot(p) != base: errs.append(f"页脚不一致: {p}")
-# 2b) 页脚样式一致
-def footcss(p):
-    m = re.search(r"footer\{[^}]*\}", open(p).read())
-    return m.group(0) if m else None
-for p in ["pages/about.html", "pages/guide.html", "pages/changelog.html", "404.html"]:
-    if footcss(p) != footcss("index.html"): errs.append(f"页脚样式不一致: {p}")
+# 2b) 共享样式：全站引 site.css 且不许再内联 footer 规则
+import glob
+for p in ["index.html", "404.html"] + glob.glob("pages/*.html"):
+    h = open(p).read()
+    if "/assets/site.css" not in h: errs.append(f"未引共享样式: {p}")
+    for sel in ("footer{", "footer a{", ".topbar{", "a.brand{") + (() if p == "index.html" else (".eyebrow{",)):
+        if sel in h: errs.append(f"仍内联共享样式 {sel}: {p}")
 # 3) 访客文案内部词扫描
 JARGON = ["提示词", "测试作", "试作", "pack", "seed", "种子", "cell", "Colab", "wpush", "入库"]
 for s in S:
