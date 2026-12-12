@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://images.anemy.org/pages/series-s01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-20.webp</image:loc><image:title>山水之间</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-40.webp</image:loc><image:title>四季</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-60.webp</image:loc><image:title>青花</image:title></image:image></url>
@@ -11,9 +11,10 @@
   <url><loc>https://images.anemy.org/pages/series-s07.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/wp-132.webp</image:loc><image:title>生肖小像</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s08.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/wp-144.webp</image:loc><image:title>星图小像</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s09.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/orange-cat-sleeping-ball.webp</image:loc><image:title>橘猫表情</image:title></image:image></url>
-  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/series-s10.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dahan-before-spring.webp</image:loc><image:title>二十四节气</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://images.anemy.org/pages/wp-01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-01.webp</image:loc><image:title>晨雾青山孤松</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-02.webp</image:loc><image:title>雪后山峦</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-03.webp</image:loc><image:title>秋日红枫溪流</image:title></image:image></url>
@@ -170,4 +171,28 @@
   <url><loc>https://images.anemy.org/pages/wp-154.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/orange-cat-cardboard-box.webp</image:loc><image:title>钻进纸箱</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-155.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/orange-cat-butterfly.webp</image:loc><image:title>追蝴蝶</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-156.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/square/orange-cat-sleeping-ball.webp</image:loc><image:title>睡成一团</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-157.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/lichun-ice-cracks.webp</image:loc><image:title>立春，冰先裂了</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-158.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/yushui-willow-rain.webp</image:loc><image:title>雨水落在柳芽上</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-159.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/jingzhe-bamboo-shoot.webp</image:loc><image:title>惊蛰，笋尖顶开土</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-160.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/chunfen-swallow-returns.webp</image:loc><image:title>春分，燕子回来了</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-161.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/qingming-tea-hill-mist.webp</image:loc><image:title>清明茶山有雾</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-162.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/guyu-peony-rain.webp</image:loc><image:title>谷雨看牡丹</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-163.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/lixia-first-lotus.webp</image:loc><image:title>立夏第一朵荷</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-164.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xiaoman-loquat.webp</image:loc><image:title>小满，枇杷黄了</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-165.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/mangzhong-wheat-field.webp</image:loc><image:title>芒种，麦浪到天边</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-166.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xiazhi-longest-day.webp</image:loc><image:title>夏至，日头最长</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-167.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xiaoshu-watermelon-stream.webp</image:loc><image:title>小暑，西瓜泡在溪里</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-168.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dashu-sunflower.webp</image:loc><image:title>大暑，向日葵不躲太阳</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-169.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/liqiu-first-leaf.webp</image:loc><image:title>立秋，第一片叶子</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-170.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/chushu-dragonfly-rice.webp</image:loc><image:title>处暑，蜻蜓停在稻穗上</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-171.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/bailu-dew-reed.webp</image:loc><image:title>白露凝在芦苇尖</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-172.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/qiufen-osmanthus-moon.webp</image:loc><image:title>秋分，桂花和月亮</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-173.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/hanlu-geese-south.webp</image:loc><image:title>寒露，雁往南飞</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-174.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/shuangjiang-persimmon-frost.webp</image:loc><image:title>霜降，柿子红透了</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-175.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/lidong-thin-ice.webp</image:loc><image:title>立冬，水面结薄冰</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-176.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xiaoxue-pine-snow.webp</image:loc><image:title>小雪落在松针上</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-177.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/daxue-snowy-path.webp</image:loc><image:title>大雪封了山路</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-178.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-longest-night.webp</image:loc><image:title>冬至，夜最长灯最暖</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-179.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xiaohan-frozen-waterfall.webp</image:loc><image:title>小寒，冰瀑不说话</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-180.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dahan-before-spring.webp</image:loc><image:title>大寒过后就是春</image:title></image:image></url>
 </urlset>
