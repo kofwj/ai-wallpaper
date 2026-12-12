@@ -64,6 +64,21 @@ for p in ["index.html", "404.html"] + _g.glob("pages/*.html"):
     for m in re.finditer(r'application/ld\+json">(.*?)</script>', h, re.S):
         try: json.loads(m.group(1))
         except Exception: errs.append(f"{p} JSON-LD 不合法")
+# 7) 字体子集字形覆盖：站内文字用到的字必须都在子集里，否则标题会混排系统字体
+try:
+    from fontTools.ttLib import TTFont
+    _chars = set()
+    for w in W:
+        _chars.update(w["title"] + (w.get("caption") or "") + (w.get("story") or ""))
+    for s in S:
+        _chars.update((s.get("name") or "") + (s.get("desc") or ""))
+    for _f in sorted(glob.glob("fonts/*.woff2")):
+        _cmap = TTFont(_f).getBestCmap()
+        _miss = sorted(c for c in _chars if ord(c) > 127 and ord(c) not in _cmap)
+        if _miss:
+            errs.append(f"字体子集缺字 {_f}: {len(_miss)} 个（{''.join(_miss[:20])}…），跑 tools/subset-fonts.py 补字")
+except ImportError:
+    errs.append("fontTools 未装，无法核字体子集字形覆盖")
 if errs:
     print("自检未过 %d 项:" % len(errs)); [print(" -", e) for e in errs]; sys.exit(1)
 print(f"自检通过：{len(W)} 张 / {len(S)} 系列 / 分类 {len(cats)} 个 / sitemap {sm} / feed {fd}")
