@@ -188,7 +188,9 @@ DETAIL_TEMPLATE = """<!doctype html>
 <style>
 /* 与首页同一套设计语言：宣纸底 + 墨色字 + 朱红印章点缀。 */
 main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
+h1{{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.3;letter-spacing:.05em;margin:12px 0 6px}}
+.crumb{{margin:0;font-size:12.5px;letter-spacing:.1em;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap}} .crumb a{{color:var(--soft)}} .crumb a:hover{{color:var(--seal)}} .crumb .here{{color:var(--ink-soft)}}
+.head-meta{{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}} .head-meta span{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--ink-soft);letter-spacing:.05em}} .head-meta span:first-child{{color:var(--seal);border-color:rgba(179,55,44,.4);background:rgba(179,55,44,.06)}}
 .story{{margin:26px 0 0;background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--seal);border-radius:12px;padding:20px 22px}} .story .story-eyebrow{{margin:0;font-size:11px;font-weight:500;letter-spacing:.34em;color:var(--seal)}} .story p.story-text{{font-family:var(--serif);font-size:16px;line-height:2.1;color:var(--ink-soft);margin:14px 0 0}}
 figure{{margin:28px 0 0}} figure img{{width:100%;height:auto;border-radius:16px;border:1px solid var(--line-soft);box-shadow:0 20px 40px -20px rgba(31,35,39,.28);display:block}}
 .meta{{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}} .meta span{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;letter-spacing:.05em;color:var(--soft)}}
@@ -210,9 +212,10 @@ nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding
 <body>
 <div class="topbar"><a class="back" href="../index.html">← 返回画廊</a><a class="brand" href="../index.html">{site_name}</a></div>
 <main>
-<p class="eyebrow">系列 · {series_name}</p>
+<p class="crumb"><a href="../index.html">画廊</a><span>/</span><a href="series-{series_id}.html">{series_name}</a><span>/</span><span class="here">{title}</span></p>
 <h1>{title}</h1>
 <p class="cap">{caption}</p>
+<p class="head-meta"><span>{width}×{height}</span><span>{kind_label}</span><span>{category}</span><span>{date}</span></p>
 <figure><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}"></figure>
 {story_html}
 <div class="meta"><span>系列：{series_name}</span><span>分类：{category}</span>{season}<span>尺寸：{width}×{height}</span><span>第 {batch} 批</span></div>
@@ -550,7 +553,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         id=w["id"], file=w["file"], width=w["width"], height=w["height"],
         category=w["category"], season=season, batch=w["batch"],
         prev=prev, next=next_, site_name=site_name,
-        series_name=series_name or "", json_ld=json_ld,
+        series_name=series_name or "", series_id=w.get("series",""),
+        kind_label=kind_label, date=w.get("date",""), json_ld=json_ld,
         json_ld_breadcrumb=json_ld_breadcrumb,
         page_title=page_title, meta_desc=meta_desc, alt_text=alt_text,
         tags_html=tags_html, related_html=related_html,

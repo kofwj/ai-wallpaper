@@ -50,6 +50,20 @@ for w in W:
     if not os.path.exists(f"pages/{w['id']}.html"): errs.append(f"{w['id']} 缺详情页")
 for f in ["googlef4aa49b902f6ff0d.html", "robots.txt", "favicon.svg", "fonts/fonts.css"]:
     if not os.path.exists(f): errs.append(f"缺 {f}")
+# 6) 重复标题/id/文件、坏链、JSON-LD、alt
+import collections, glob as _g
+for k in ("id", "title", "file"):
+    for v, n in collections.Counter(w[k] for w in W).items():
+        if n > 1: errs.append(f"重复{k}: {v} x{n}")
+for p in ["index.html", "404.html"] + _g.glob("pages/*.html"):
+    h = open(p).read()
+    for href in re.findall(r'href="([^"#]+)"', h):
+        if href.startswith(("http", "mailto:", "?", "/feed")) or "${" in href: continue
+        t = href[1:].split("?")[0] if href.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(p), href.split("?")[0]))
+        if t and not os.path.exists(t): errs.append(f"{p} 坏链 {href}")
+    for m in re.finditer(r'application/ld\+json">(.*?)</script>', h, re.S):
+        try: json.loads(m.group(1))
+        except Exception: errs.append(f"{p} JSON-LD 不合法")
 if errs:
     print("自检未过 %d 项:" % len(errs)); [print(" -", e) for e in errs]; sys.exit(1)
 print(f"自检通过：{len(W)} 张 / {len(S)} 系列 / 分类 {len(cats)} 个 / sitemap {sm} / feed {fd}")
