@@ -235,7 +235,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <section class="related"><h2>同系列推荐</h2><p class="rel-sub">同系列优先，同标签补足。</p><div class="rel-grid">{related_html}</div></section>
 <nav>{prev}{next}</nav>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于本站</a> · <a href="changelog.html">更新日志</a></footer>
+<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -623,7 +623,7 @@ footer{{max-width:1120px;margin:44px auto 0;padding:26px 20px 56px;border-top:1p
 {series_story_html}
 <div class="grid{grid_class}">{cards_html}</div>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于本站</a> · <a href="changelog.html">更新日志</a></footer>
+<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -786,7 +786,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <a href="guide.html">设为壁纸教程</a>
 </div>
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于本站</a> · <a href="changelog.html">更新日志</a></footer>
+<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -937,7 +937,7 @@ footer{{max-width:760px;margin:40px auto 0;padding:26px 20px 56px;border-top:1px
 <p class="cap">每一批新图的上线记录：日期、所属系列与全部标题。最新的一批在最上面。</p>
 {batches_html}
 </main>
-<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于本站</a> · <a href="changelog.html">更新日志</a></footer>
+<footer>图片由 AI 生成，仅供个人壁纸使用。<br>{site_name} · 持续更新，每周上新 · <a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
 </body>
 </html>
 """
@@ -1028,7 +1028,7 @@ def build_sitemap(wallpapers, base_url, series=None):
                   f"</image:image>")
         lines.append(entry + "</url>")
     # 教程页与关于页（静态内容页，lastmod 取最新一条记录的 date；404 不进 sitemap）。
-    for page in ("guide", "about"):
+    for page in ("guide", "about", "terms", "privacy"):
         entry = f"  <url><loc>{base_url}/pages/{page}.html</loc>"
         if latest:
             entry += f"<lastmod>{latest}</lastmod>"
