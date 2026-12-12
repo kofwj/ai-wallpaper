@@ -55,12 +55,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .toolbar{display:flex;flex-direction:column;gap:10px;padding-top:26px}
-.toolbar-row{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:flex-start}
-.filter-group{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.filter-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .filter-group.wide{flex:1 1 100%}
-.filter-label{flex:0 0 52px;white-space:nowrap;line-height:38px;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--faint)}
+.filter-label{flex:0 0 52px;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:.18em;color:var(--ink-soft)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
-.filters button{padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-size:13px;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s,background .2s,transform .2s}
+.filters button{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-size:13px;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s,background .2s,transform .2s}
 .filters button:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
@@ -129,9 +129,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .series-card span{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--soft);margin-top:4px;line-height:1.7}
 
 /* —— 搜索 + 随机/今日（方向 8） —— */
-.search-box{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;width:190px}
+.search-box{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;width:190px}
 .search-box::placeholder{color:var(--faint)}
-.tool-btn{padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-size:13px;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.tool-btn{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-size:13px;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .tool-btn:hover{border-color:var(--seal);color:var(--seal)}
 .tool-btn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .fav-note{font-size:12px;letter-spacing:.06em;color:var(--faint)}
